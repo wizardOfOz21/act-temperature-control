@@ -1,0 +1,22 @@
+\clearpage
+\begingroup
+\centering
+\textbf{ИНСТРУКТАЖ ПРОВЕДЕН:}\par
+\vspace{12pt}
+\newcommand{\briefingcell}[2]{%
+  \parbox[c][#1][c]{\linewidth}{\centering #2\par}}
+\newcommand{\briefingsign}[1]{%
+  \briefingcell{31mm}{#1\par\vspace{9mm}\rule{34mm}{0.4pt}\par
+    \vspace{3pt}\briefingdate}}
+\newcommand{\briefingrow}[1]{%
+  \briefingcell{31mm}{#1} & \briefingsign{\briefingofficer} &
+  \briefingsign{\studentshort}\\\hline}
+\setlength{\tabcolsep}{1.5mm}
+\begin{tabular}{|p{51.5mm}|p{54.5mm}|p{49.4mm}|}
+\hline
+\briefingcell{16mm}{\textbf{Вид мероприятия}} &
+\briefingcell{16mm}{\textbf{ФИО ответственного,\\подпись, дата}} &
+\briefingcell{16mm}{\textbf{ФИО студента,\\подпись, дата}}\\\hline
+\briefings{\briefingrow}
+\end{tabular}\par
+\endgroup

@@ -14,3 +14,6 @@
 /sources/local/SRC-003/
 /sources/local/SRC-004/
 /sources/local/SRC-005/
+
+# Локальные зависимости сборки
+/synthesis/working/impl/view/tooling/.deps/

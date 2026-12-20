@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[russian]{babel}
+\usepackage[left=30mm,right=15mm,top=15mm,bottom=20mm]{geometry}
+\usepackage{graphicx}
+\input{details}
+\input{tasks}
+\InputIfFileExists{details.local.tex}{}{}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\approval}[2]{%
+  #1\par\vspace{5pt}
+  \hbox to \linewidth{«\rule{8mm}{0.4pt}» \rule{32mm}{0.4pt} \reportyear{} г.\hfil
+    \begin{tabular}[t]{@{}c@{}}\rule{38mm}{0.4pt}\\[-2pt]\footnotesize (подпись)\end{tabular}\hfil
+    \makebox[42mm][r]{#2}}\par}
+\begin{document}
+\fontsize{12}{13.5}\selectfont
+{\centering
+\includegraphics[height=27mm]{emblem.png}\par
+\textbf{МИНОБРНАУКИ РОССИИ}\\
+Федеральное государственное бюджетное образовательное учреждение\\
+высшего образования\\
+«МИРЭА — Российский технологический университет»\\
+\textbf{РТУ МИРЭА}\\[8pt]
+\textbf{ЗАДАНИЕ НА ПРОИЗВОДСТВЕННУЮ ПРАКТИКУ}\\
+\textbf{(НАУЧНО-ИССЛЕДОВАТЕЛЬСКУЮ РАБОТУ)}\\[3pt]
+студенту \studyyear{} курса учебной группы \studentgroup\\
+Института искусственного интеллекта\\
+\underline{\makebox[0.85\linewidth]{\studentdative}}\\[-1pt]
+{\footnotesize (фамилия, имя и отчество)\par}}
+\vfill
+\textbf{Место практики:} \placement.\par
+\textbf{Время практики:} \periodofpractice\par
+\textbf{Должность на практике:} \positiononpractice.\par
+\medskip
+\textbf{1. ЦЕЛЕВАЯ УСТАНОВКА:} \topic.\par
+\smallskip
+\textbf{2. СОДЕРЖАНИЕ ПРАКТИКИ:}\par
+2.1 Изучить: \studyitems\par
+2.2 Практически выполнить: \practicaltasks\par
+2.3 Ознакомиться: \familiarization\par
+\smallskip
+\textbf{3. ДОПОЛНИТЕЛЬНОЕ ЗАДАНИЕ:} \extratask\hrulefill\par
+\smallskip
+\textbf{4. ОРГАНИЗАЦИОННО-МЕТОДИЧЕСКИЕ УКАЗАНИЯ:} \guidance\par
+\vfill
+\approval{Заведующий кафедрой высшей математики}{\departmenthead}
+\vfill
+\approval{\textbf{СОГЛАСОВАНО}\par Руководитель практики от кафедры:}{\supervisor}
+\vfill
+\approval{Задание получил:}{\studentshort}
+\input{briefing}
+\end{document}
