@@ -16,4 +16,4 @@
 /sources/local/SRC-005/
 
 # Локальные зависимости сборки
-/synthesis/working/impl/view/tooling/.deps/
+/synthesis/working/view/tooling/.deps/
