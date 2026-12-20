@@ -1,0 +1,22 @@
+# Чат
+SRC-001 ●: Практика 2026 – Telegram / Практика 2026 | Тип: чат Telegram, с историей | Последнее чтение: 2026-12-20 11:26:44 | Границы чтения: доступная переписка 09.09.2026 10:01 — 19.12.2026 15:49, включая превью и перечень вложений, без чтения самих вложений и адресатов ссылок
+
+# Источники
+SRC-002 ○: Лекция 1.pdf – Telegram / Практика 2026 / 2026-09-09 / Лекция 1.pdf
+SRC-003 ○: Лекция 2.pdf – Telegram / Практика 2026 / 2026-09-11 / Лекция 2.pdf
+SRC-004 ○: Лекция 3.pdf – Telegram / Практика 2026 / 2026-09-17 / Лекция 3.pdf
+SRC-005 ○: Лекция 4-5.pdf – Telegram / Практика 2026 / 2026-09-24 / Лекция 4-5.pdf
+SRC-006 ○: Лекция 6.pdf – Telegram / Практика 2026 / 2026-09-29 / Лекция 6.pdf
+SRC-007 ○: Лекция 7.pdf – Telegram / Практика 2026 / 2026-10-06 / Лекция 7.pdf
+SRC-008 ○: Лекция 8.pdf – Telegram / Практика 2026 / 2026-10-08 / Лекция 8.pdf
+
+# Engee
+SRC-009 ○: Стартовая страница Engee – https://start.engee.com/
+SRC-010 ○: Канал «Engee на старт!» – https://t.me/engee_com
+SRC-011 ○: Документация Engee – https://engee.com/helpcenter/stable/ru/index.html
+SRC-012 ○: Чат поддержки пользователей Engee – https://t.me/engee_julia_chat
+SRC-013 ○: Примеры и проекты сообщества Engee – https://engee.com/community/ru/catalogs/projects
+SRC-014 ○: ПИД-регулятор в АСУ ТП. Управление температурой в Engee — видео – https://rutube.ru/video/fe14352c00af88b4c0cd920580af4250/?utm_source=chatgpt.com
+SRC-015 ○: Презентация о ПИД-регуляторе в Engee – https://exponenta.ru/storage/app/media/event_materials/2026-09-24-pid-regulyator-v-asu-tp-engee.pdf?utm_source=chatgpt.com
+
+[Локальная часть реестра](proprietary.txt)
