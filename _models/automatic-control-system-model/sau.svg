@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="595" viewBox="0 0 1440 595" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Система автоматического управления (САУ)</title>
+  <desc id="desc">Цель управления описывает желаемое поведение объекта управления. Задающее воздействие поступает на управляющее устройство. По закону управления оно формирует управляющее воздействие на объект. На объект также действует возмущение. Выходные величины (ВВ) разделены на целевые (ЦВ) и дополнительные (ДВ). Стрелки показывают структуру связей. Обратная связь не показана.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#203653" d="M0 1 11 6 0 11Z"/>
+    </marker>
+    <marker id="disturbance" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#b55313" d="M0 1 11 6 0 11Z"/>
+    </marker>
+    <style>
+      text {font-family:Arial,'DejaVu Sans',sans-serif;text-anchor:middle;font-size:22px;fill:#172f4b}
+      .bold {font-weight:700}
+      .abbr {font-size:29px;font-weight:700}
+      .signal {fill:none;stroke:#203653;stroke-width:3.5;marker-end:url(#arrow)}
+      .blue {fill:#174f99}
+      .teal {fill:#006963}
+      .amber {fill:#a4460c}
+    </style>
+  </defs>
+  <rect width="1440" height="595" fill="white"/>
+  <g transform="translate(0 -70)">
+  <rect id="system" x="245" y="245" width="950" height="312" rx="20" fill="#f8fafc" stroke="#8192a8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g id="goal" transform="translate(423 0)">
+    <rect x="289" y="103" width="314" height="57" rx="12" fill="#fff6d8" stroke="#b8871b" stroke-width="2"/>
+    <text x="446" y="140" style="font-size:24px;fill:#795409"><tspan class="bold">ЦУ</tspan> — цель управления</text>
+    <text x="446" y="190" style="font-size:20px;fill:#795409">Описывает желаемое
+      <tspan x="446" dy="25">поведение ОУ</tspan>
+    </text>
+    <path d="M446 225V288" fill="none" stroke="#a47511" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M436 279L446 290 456 279" fill="none" stroke="#a47511" stroke-width="3"/>
+  </g>
+  <g id="controller">
+    <rect x="289" y="292" width="314" height="200" rx="12" fill="#e7f1ff" stroke="#3067aa" stroke-width="2.5"/>
+    <text x="446" y="341" class="abbr blue">УУ</text>
+    <text x="446" y="381" class="bold">Управляющее</text>
+    <text x="446" y="409" class="bold">устройство</text>
+    <path d="M311 430H581" stroke="#9bbbe1" stroke-width="1.5"/>
+    <text id="law" x="446" y="468" class="blue"><tspan class="bold">ЗУ</tspan> — закон управления</text>
+  </g>
+  <g id="plant">
+    <rect x="837" y="292" width="314" height="200" rx="12" fill="#e1f5f0" stroke="#148579" stroke-width="2.5"/>
+    <text x="994" y="368" class="abbr teal">ОУ</text>
+    <text x="994" y="410" class="bold">Объект</text>
+    <text x="994" y="438" class="bold">управления</text>
+  </g>
+  <g id="reference">
+    <text x="139" y="301" class="abbr">ЗВ</text>
+    <text x="139" y="337">Задающее</text>
+    <text x="139" y="366">воздействие</text>
+    <path class="signal" d="M38 392H288"/>
+  </g>
+  <g id="control">
+    <text x="720" y="301" class="abbr">УВ</text>
+    <text x="720" y="337">Управляющее</text>
+    <text x="720" y="366">воздействие</text>
+    <path class="signal" d="M604 392H836"/>
+  </g>
+  <g id="disturbance-input" transform="translate(127 0)">
+    <text x="994" y="187" class="amber">Возмущающее<tspan x="994" dy="28">воздействие</tspan></text>
+    <path d="M994 228V291" stroke="#b55313" stroke-width="3.5" marker-end="url(#disturbance)"/>
+  </g>
+  <g id="outputs">
+    <text x="1314" y="184" class="abbr">ВВ</text>
+    <text x="1314" y="218" class="bold">Выходные</text>
+    <text x="1314" y="246" class="bold">величины</text>
+    <text x="1314" y="306" class="abbr">ЦВ</text>
+    <text x="1314" y="340">Целевые</text>
+    <path class="signal" d="M1152 358H1412"/>
+    <text x="1314" y="403" class="abbr">ДВ</text>
+    <text x="1314" y="437">Дополнительные</text>
+    <path class="signal" d="M1152 455H1412"/>
+  </g>
+  <g id="connections" fill="#67509b">
+    <path d="M618 435H630 q9 -16 18 0 t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 H822"
+          fill="none" stroke="#67509b" stroke-width="3.5"/>
+    <path d="M604 435l17 -8v16Z M836 435l-17 -8v16Z"/>
+    <text x="720" y="475" class="bold" style="fill:#67509b">СС</text>
+    <text x="720" y="502" style="font-size:20px">Структура связей</text>
+  </g>
+  </g>
+  <text x="720" y="558" class="bold" style="font-size:38px">Система автоматического управления (САУ)</text>
+</svg>
