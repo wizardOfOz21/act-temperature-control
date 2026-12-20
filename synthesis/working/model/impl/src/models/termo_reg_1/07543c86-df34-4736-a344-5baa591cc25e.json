@@ -1,0 +1,291 @@
+{
+  "id": "07543c86-df34-4736-a344-5baa591cc25e",
+  "name": "T_nom(t)",
+  "depth": 1,
+  "state": {
+    "7dca39fc-ce6d-4d3d-951f-5aef6f73cbf3": {
+      "type": "line",
+      "destination": {
+        "port_name": "Input_1",
+        "block_id": "a1a834da-7cd4-4629-a42b-5fa337d0543b",
+        "port_id": "3665c268-234c-4f06-a8e4-89971ff0819e"
+      },
+      "source": {
+        "port_name": "Output_1",
+        "block_id": "01b85ba5-55ef-4a86-b80b-b5267aa265ed",
+        "port_id": "e5fc442b-bd48-4521-8640-c3ca44c08b0f"
+      },
+      "view": {
+        "line": {
+          "id": "7dca39fc-ce6d-4d3d-951f-5aef6f73cbf3",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "01b85ba5-55ef-4a86-b80b-b5267aa265ed": {
+      "type": "block",
+      "blockPath": "/Basic/Sources/Step",
+      "blockID": "01b85ba5-55ef-4a86-b80b-b5267aa265ed",
+      "blockType": "Step",
+      "blockName": "Ступенчатая функция",
+      "blockValues": {
+        "After": "1.0",
+        "Before": "0.0",
+        "Time": "1.0",
+        "SampleTime": "0"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [],
+      "blockOutputs": [
+        {
+          "portID": "e5fc442b-bd48-4521-8640-c3ca44c08b0f",
+          "portType": "",
+          "portName": "Output_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 124.0,
+          "left": 371.0,
+          "width": 60.0,
+          "height": 60.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "e5fc442b-bd48-4521-8640-c3ca44c08b0f",
+              "orientation": "out",
+              "position": "right",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": null,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "5a783ce4-e5f0-450a-8b0e-52eb8a7541ed": {
+      "type": "block",
+      "blockPath": "/Basic/Ports & Subsystems/Out1",
+      "blockID": "5a783ce4-e5f0-450a-8b0e-52eb8a7541ed",
+      "blockType": "Outport",
+      "blockName": "Выход1",
+      "blockValues": {
+        "PortDimensions": "-1",
+        "reference_block_id": "99e9fb90-3501-47d7-8f60-1e4943556536",
+        "OutDataTypeStr": "Inherit: auto",
+        "reference_port_id": "edcd9291-6d78-457d-a690-cca47cd99bca",
+        "InitialOutput": "()",
+        "PortNumber": "1",
+        "IconDisplay": "PortNumber",
+        "SampleTime": "-1",
+        "EnabledState": "held",
+        "SignalType": "auto"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "bacd64d4-03e1-4b82-a442-d9be8c832c3e",
+          "portType": "",
+          "portName": "Out1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 143.0,
+          "left": 551.0,
+          "width": 30.0,
+          "height": 20.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "bacd64d4-03e1-4b82-a442-d9be8c832c3e",
+              "orientation": "in",
+              "position": "left",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": null,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "47e6d0b7-edf3-490b-ac47-fb12af1eb7ee": {
+      "type": "line",
+      "destination": {
+        "port_name": "Out1",
+        "block_id": "5a783ce4-e5f0-450a-8b0e-52eb8a7541ed",
+        "port_id": "bacd64d4-03e1-4b82-a442-d9be8c832c3e"
+      },
+      "source": {
+        "port_name": "Output_1",
+        "block_id": "a1a834da-7cd4-4629-a42b-5fa337d0543b",
+        "port_id": "8e9f8336-5478-494e-9aad-4060b9bc81dd"
+      },
+      "view": {
+        "line": {
+          "id": "47e6d0b7-edf3-490b-ac47-fb12af1eb7ee",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [
+            {
+              "x": 536.0,
+              "y": 154.0
+            },
+            {
+              "x": 536.0,
+              "y": 153.0
+            }
+          ],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "a1a834da-7cd4-4629-a42b-5fa337d0543b": {
+      "type": "block",
+      "blockPath": "/Basic/Math Operations/Gain",
+      "blockID": "a1a834da-7cd4-4629-a42b-5fa337d0543b",
+      "blockType": "Gain",
+      "blockName": "Коэффициент усиления",
+      "blockValues": {
+        "RndMeth": "Floor",
+        "OutDataTypeStr": "Inherit: auto",
+        "SaturateOnIntegerOverflow": "false",
+        "ParamDataTypeStr": "Inherit: auto",
+        "Gain": "1.0",
+        "Multiplication": "Element-wise(K.*u)"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "3665c268-234c-4f06-a8e4-89971ff0819e",
+          "portType": "",
+          "portName": "Input_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [
+        {
+          "portID": "8e9f8336-5478-494e-9aad-4060b9bc81dd",
+          "portType": "",
+          "portName": "Output_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 129.0,
+          "left": 476.0,
+          "width": 45.0,
+          "height": 50.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "3665c268-234c-4f06-a8e4-89971ff0819e",
+              "orientation": "in",
+              "position": "left",
+              "offset": 0.5,
+              "value": ""
+            },
+            {
+              "id": "8e9f8336-5478-494e-9aad-4060b9bc81dd",
+              "orientation": "out",
+              "position": "right",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": null,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    }
+  },
+  "type": "virtual",
+  "parent": {
+    "id": "7c6bc62b-c550-46fa-8202-d1ecac01a3cd",
+    "name": "root",
+    "depth": 0,
+    "type": "root_system",
+    "parent_id": null,
+    "readonly": false,
+    "model_path": "termo_reg_1"
+  },
+  "readonly": false,
+  "model_path": "termo_reg_1/T_nom(t)",
+  "protected": false,
+  "storage": {
+    "modelViewSettings": {
+      "offsetX": 273.5943237304688,
+      "offsetY": 206.9,
+      "scale": 0.8999999999999999
+    }
+  },
+  "chart_symbol_table": [],
+  "should_arrange": false
+}

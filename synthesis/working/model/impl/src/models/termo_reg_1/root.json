@@ -1,0 +1,1046 @@
+{
+  "id": "7c6bc62b-c550-46fa-8202-d1ecac01a3cd",
+  "name": "root",
+  "depth": 0,
+  "state": {
+    "ceb57a66-1a20-40d4-ae05-355fd678838a": {
+      "type": "block",
+      "blockPath": "/Basic/Ports & Subsystems/Out1",
+      "blockID": "ceb57a66-1a20-40d4-ae05-355fd678838a",
+      "blockType": "Outport",
+      "blockName": "T(t)",
+      "blockValues": {
+        "PortDimensions": "-1",
+        "reference_block_id": "ce5992a7-bd50-44b7-ac14-1eb4c1932c53",
+        "OutDataTypeStr": "Inherit: auto",
+        "reference_port_id": "ce5992a7-bd50-44b7-ac14-1eb4c1932c53",
+        "InitialOutput": "()",
+        "PortNumber": "1",
+        "IconDisplay": "PortNumber",
+        "SampleTime": "-1",
+        "EnabledState": "held",
+        "SignalType": "auto"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "24b403ee-ef59-4997-a028-5c03899aa0ff",
+          "portType": "",
+          "portName": "Out1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 296.0,
+          "left": 1195.0,
+          "width": 30.0,
+          "height": 20.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "24b403ee-ef59-4997-a028-5c03899aa0ff",
+              "orientation": "in",
+              "position": "left",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "d66b7ef4-5c93-4366-86c7-95a95f818c9d": {
+      "type": "block",
+      "blockPath": "/Basic/Math Operations/Add",
+      "blockID": "d66b7ef4-5c93-4366-86c7-95a95f818c9d",
+      "blockType": "Sum",
+      "blockName": "Сложение-1",
+      "blockValues": {
+        "Inputs": "+-",
+        "RndMeth": "Floor",
+        "OutDataTypeStr": "Inherit: auto",
+        "SaturateOnIntegerOverflow": "false",
+        "AccumDataTypeStr": "Inherit: auto"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "f20da96d-251b-4dbc-9356-de6fad3a666e",
+          "portType": "+",
+          "portName": "in_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        },
+        {
+          "portID": "a35a42cc-5c34-4be5-8cff-519577505003",
+          "portType": "-",
+          "portName": "in_2",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [
+        {
+          "portID": "190fb4b9-e95c-4e05-933a-b09189b1097b",
+          "portType": "",
+          "portName": "main_out",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 280.0,
+          "left": 816.0,
+          "width": 15.0,
+          "height": 56.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": true,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "190fb4b9-e95c-4e05-933a-b09189b1097b",
+              "orientation": "out",
+              "position": "right",
+              "offset": null,
+              "value": ""
+            },
+            {
+              "id": "f20da96d-251b-4dbc-9356-de6fad3a666e",
+              "orientation": "in",
+              "position": "left",
+              "offset": null,
+              "value": "+"
+            },
+            {
+              "id": "a35a42cc-5c34-4be5-8cff-519577505003",
+              "orientation": "in",
+              "position": "left",
+              "offset": null,
+              "value": "+"
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": null,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "9bce59fb-ba38-4b75-a111-a7fd0262d98d": {
+      "type": "line",
+      "destination": {
+        "port_name": "in_1",
+        "block_id": "eb941a6e-ef06-470c-8bb8-b000d237d4e3",
+        "port_id": "dafad35b-d6c9-4498-ad6f-02127c77507f"
+      },
+      "source": {
+        "port_name": "Выход1",
+        "block_id": "99e9fb90-3501-47d7-8f60-1e4943556536",
+        "port_id": "edcd9291-6d78-457d-a690-cca47cd99bca"
+      },
+      "view": {
+        "line": {
+          "id": "9bce59fb-ba38-4b75-a111-a7fd0262d98d",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "ffc1ac26-0c8d-4176-bdd8-c1c810be5b8f": {
+      "type": "line",
+      "destination": {
+        "port_name": "Input_1",
+        "block_id": "85d11e6a-4887-464a-a3b1-4900fe8c0f11",
+        "port_id": "471796c1-4f31-41f4-a78d-116811508597"
+      },
+      "source": {
+        "port_name": "main_out",
+        "block_id": "eb941a6e-ef06-470c-8bb8-b000d237d4e3",
+        "port_id": "567879da-f9aa-4c56-8ca6-465db67b47b3"
+      },
+      "view": {
+        "line": {
+          "id": "ffc1ac26-0c8d-4176-bdd8-c1c810be5b8f",
+          "parentId": "",
+          "withBranch": true,
+          "title": "",
+          "points": [
+            {
+              "x": 639.0,
+              "y": 318.0
+            }
+          ],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [
+            {
+              "id": "94f6f8ed-7a41-483f-9977-7e7e6128e71b",
+              "parentId": "ffc1ac26-0c8d-4176-bdd8-c1c810be5b8f",
+              "withBranch": false,
+              "sourceId": "",
+              "targetId": "85d11e6a-4887-464a-a3b1-4900fe8c0f11",
+              "sourceDirection": "RIGHT",
+              "targetDirection": "LEFT",
+              "sourceOutput": "",
+              "targetInput": "471796c1-4f31-41f4-a78d-116811508597",
+              "title": "",
+              "points": [
+                {
+                  "x": 639.0,
+                  "y": 318.0
+                }
+              ],
+              "isAcausal": false,
+              "titlePositions": []
+            },
+            {
+              "id": "ea94bb8a-7727-4e71-b043-83f6ffc2041b",
+              "parentId": "ffc1ac26-0c8d-4176-bdd8-c1c810be5b8f",
+              "withBranch": false,
+              "sourceId": "",
+              "targetId": "54452a64-f630-4a44-bc51-88e7397a4f1c",
+              "sourceDirection": "RIGHT",
+              "targetDirection": "LEFT",
+              "sourceOutput": "",
+              "targetInput": "b705e59f-7307-43f4-8309-c5f094cd969a",
+              "title": "",
+              "points": [
+                {
+                  "x": 639.0,
+                  "y": 318.0
+                },
+                {
+                  "x": 639.0,
+                  "y": 162.0
+                }
+              ],
+              "isAcausal": false,
+              "titlePositions": []
+            }
+          ],
+          "lineFromBranch": false,
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "2f74f31b-b534-42ed-8804-965d5f807c72": {
+      "type": "line",
+      "destination": {
+        "port_name": "in_1",
+        "block_id": "d66b7ef4-5c93-4366-86c7-95a95f818c9d",
+        "port_id": "f20da96d-251b-4dbc-9356-de6fad3a666e"
+      },
+      "source": {
+        "port_name": "Output_1",
+        "block_id": "71c35339-d38e-4b5f-9c02-1ea9efc74c01",
+        "port_id": "35433665-01bd-4c19-acdf-4b472a2b40ba"
+      },
+      "view": {
+        "line": {
+          "id": "2f74f31b-b534-42ed-8804-965d5f807c72",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [
+            {
+              "x": 795.0,
+              "y": 210.0
+            },
+            {
+              "x": 795.0,
+              "y": 298.0
+            }
+          ],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "eb941a6e-ef06-470c-8bb8-b000d237d4e3": {
+      "type": "block",
+      "blockPath": "/Basic/Math Operations/Add",
+      "blockID": "eb941a6e-ef06-470c-8bb8-b000d237d4e3",
+      "blockType": "Sum",
+      "blockName": "Сложение",
+      "blockValues": {
+        "Inputs": "+-",
+        "RndMeth": "Floor",
+        "OutDataTypeStr": "Inherit: auto",
+        "SaturateOnIntegerOverflow": "false",
+        "AccumDataTypeStr": "Inherit: auto"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "dafad35b-d6c9-4498-ad6f-02127c77507f",
+          "portType": "+",
+          "portName": "in_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        },
+        {
+          "portID": "683b768f-2542-46c2-8a6a-da9359ac52f1",
+          "portType": "-",
+          "portName": "in_2",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [
+        {
+          "portID": "567879da-f9aa-4c56-8ca6-465db67b47b3",
+          "portType": "",
+          "portName": "main_out",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 290.0,
+          "left": 545.0,
+          "width": 15.0,
+          "height": 56.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": true,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "567879da-f9aa-4c56-8ca6-465db67b47b3",
+              "orientation": "out",
+              "position": "right",
+              "offset": null,
+              "value": ""
+            },
+            {
+              "id": "dafad35b-d6c9-4498-ad6f-02127c77507f",
+              "orientation": "in",
+              "position": "left",
+              "offset": null,
+              "value": "+"
+            },
+            {
+              "id": "683b768f-2542-46c2-8a6a-da9359ac52f1",
+              "orientation": "in",
+              "position": "left",
+              "offset": null,
+              "value": "+"
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": null,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "71c35339-d38e-4b5f-9c02-1ea9efc74c01": {
+      "type": "block",
+      "blockPath": "/Basic/Sources/Constant",
+      "blockID": "71c35339-d38e-4b5f-9c02-1ea9efc74c01",
+      "blockType": "Constant",
+      "blockName": "P_nom",
+      "blockValues": {
+        "Value": "1.0",
+        "OutDataTypeStr": "Inherit: auto",
+        "SampleTime": "Inf"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [],
+      "blockOutputs": [
+        {
+          "portID": "35433665-01bd-4c19-acdf-4b472a2b40ba",
+          "portType": "",
+          "portName": "Output_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 195.0,
+          "left": 744.0,
+          "width": 30.0,
+          "height": 30.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "35433665-01bd-4c19-acdf-4b472a2b40ba",
+              "orientation": "out",
+              "position": "right",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "85d11e6a-4887-464a-a3b1-4900fe8c0f11": {
+      "type": "block",
+      "blockPath": "/Basic/Math Operations/Gain",
+      "blockID": "85d11e6a-4887-464a-a3b1-4900fe8c0f11",
+      "blockType": "Gain",
+      "blockName": "K_P",
+      "blockValues": {
+        "RndMeth": "Floor",
+        "OutDataTypeStr": "Inherit: auto",
+        "SaturateOnIntegerOverflow": "false",
+        "ParamDataTypeStr": "Inherit: auto",
+        "Gain": "1.0",
+        "Multiplication": "Element-wise(K.*u)"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "471796c1-4f31-41f4-a78d-116811508597",
+          "portType": "",
+          "portName": "Input_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [
+        {
+          "portID": "8c80d3ad-4527-4760-9dae-fdfded1fdc51",
+          "portType": "",
+          "portName": "Output_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 293.0,
+          "left": 729.0,
+          "width": 45.0,
+          "height": 50.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "471796c1-4f31-41f4-a78d-116811508597",
+              "orientation": "in",
+              "position": "left",
+              "offset": 0.5,
+              "value": ""
+            },
+            {
+              "id": "8c80d3ad-4527-4760-9dae-fdfded1fdc51",
+              "orientation": "out",
+              "position": "right",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "9e73b5a3-b8ba-48e2-b580-92bac140c9d0": {
+      "type": "line",
+      "destination": {
+        "port_name": "P(t)",
+        "block_id": "63bed707-5cad-48eb-8f25-7cd66b256296",
+        "port_id": "b9f502de-271c-40a8-b95f-1848af60a7bf"
+      },
+      "source": {
+        "port_name": "main_out",
+        "block_id": "d66b7ef4-5c93-4366-86c7-95a95f818c9d",
+        "port_id": "190fb4b9-e95c-4e05-933a-b09189b1097b"
+      },
+      "view": {
+        "line": {
+          "id": "9e73b5a3-b8ba-48e2-b580-92bac140c9d0",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [
+            {
+              "x": 899.0,
+              "y": 308.0
+            },
+            {
+              "x": 899.0,
+              "y": 316.0
+            }
+          ],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "466371cd-0084-4e64-af5b-109e7ba3d855": {
+      "type": "line",
+      "destination": {
+        "port_name": "in_2",
+        "block_id": "eb941a6e-ef06-470c-8bb8-b000d237d4e3",
+        "port_id": "683b768f-2542-46c2-8a6a-da9359ac52f1"
+      },
+      "source": {
+        "port_name": "Выход1",
+        "block_id": "63bed707-5cad-48eb-8f25-7cd66b256296",
+        "port_id": "965f664b-df65-4099-87c8-e1b6f9b6c953"
+      },
+      "view": {
+        "line": {
+          "id": "466371cd-0084-4e64-af5b-109e7ba3d855",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [],
+          "sourceDirection": null,
+          "targetDirection": null,
+          "branch": [],
+          "lineFromBranch": true,
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "d36598dd-7005-4dce-8f59-bae418d7da74": {
+      "type": "line",
+      "destination": {
+        "port_name": "T_среды",
+        "block_id": "63bed707-5cad-48eb-8f25-7cd66b256296",
+        "port_id": "11016e2c-ca59-4961-9908-b8e44c37c80c"
+      },
+      "source": {
+        "port_name": "Output_1",
+        "block_id": "01e0e08e-dc65-4231-9fb6-7409f52fb586",
+        "port_id": "1e5f0383-f7bc-4762-a27c-f9633e073f30"
+      },
+      "view": {
+        "line": {
+          "id": "d36598dd-7005-4dce-8f59-bae418d7da74",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [
+            {
+              "x": 939.0,
+              "y": 226.0
+            },
+            {
+              "x": 939.0,
+              "y": 296.0
+            }
+          ],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "99e9fb90-3501-47d7-8f60-1e4943556536": {
+      "type": "block",
+      "blockPath": "/Basic/Ports & Subsystems/Subsystem",
+      "blockID": "99e9fb90-3501-47d7-8f60-1e4943556536",
+      "blockType": "SubSystem",
+      "blockName": "T_nom(t)",
+      "blockValues": {
+        "reference_system_id": "07543c86-df34-4736-a344-5baa591cc25e",
+        "TreatAsAtomicUnit": "false"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [],
+      "blockOutputs": [
+        {
+          "portID": "edcd9291-6d78-457d-a690-cca47cd99bca",
+          "portType": "",
+          "portName": "Выход1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 278.0,
+          "left": 398.0,
+          "width": 63.0,
+          "height": 61.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": true,
+          "nested": true,
+          "connectors": [
+            {
+              "id": "edcd9291-6d78-457d-a690-cca47cd99bca",
+              "orientation": "out",
+              "position": "right",
+              "offset": null,
+              "value": "Выход1"
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "63bed707-5cad-48eb-8f25-7cd66b256296": {
+      "type": "block",
+      "blockPath": "/Basic/Ports & Subsystems/Subsystem",
+      "blockID": "63bed707-5cad-48eb-8f25-7cd66b256296",
+      "blockType": "SubSystem",
+      "blockName": "Объект управлени",
+      "blockValues": {
+        "reference_system_id": "4f879b4f-8353-4702-95a1-535df1b3ba8d",
+        "TreatAsAtomicUnit": "false"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "11016e2c-ca59-4961-9908-b8e44c37c80c",
+          "portType": "T_среды",
+          "portName": "T_среды",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        },
+        {
+          "portID": "b9f502de-271c-40a8-b95f-1848af60a7bf",
+          "portType": "P(t)",
+          "portName": "P(t)",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [
+        {
+          "portID": "965f664b-df65-4099-87c8-e1b6f9b6c953",
+          "portType": "Выход1",
+          "portName": "Выход1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 281.0,
+          "left": 966.0,
+          "width": 160.0,
+          "height": 50.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": true,
+          "connectors": [
+            {
+              "id": "11016e2c-ca59-4961-9908-b8e44c37c80c",
+              "orientation": "in",
+              "position": "left",
+              "offset": null,
+              "value": "T_среды"
+            },
+            {
+              "id": "b9f502de-271c-40a8-b95f-1848af60a7bf",
+              "orientation": "in",
+              "position": "left",
+              "offset": null,
+              "value": "P(t)"
+            },
+            {
+              "id": "965f664b-df65-4099-87c8-e1b6f9b6c953",
+              "orientation": "out",
+              "position": "right",
+              "offset": null,
+              "value": "Выход1"
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "2c949e8f-b3a2-4cda-ba7d-7954c5001764": {
+      "type": "line",
+      "destination": {
+        "port_name": "in_2",
+        "block_id": "d66b7ef4-5c93-4366-86c7-95a95f818c9d",
+        "port_id": "a35a42cc-5c34-4be5-8cff-519577505003"
+      },
+      "source": {
+        "port_name": "Output_1",
+        "block_id": "85d11e6a-4887-464a-a3b1-4900fe8c0f11",
+        "port_id": "8c80d3ad-4527-4760-9dae-fdfded1fdc51"
+      },
+      "view": {
+        "line": {
+          "id": "2c949e8f-b3a2-4cda-ba7d-7954c5001764",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [],
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "76f0709f-59b8-46bc-90a0-106842d5740d": {
+      "type": "line",
+      "destination": {
+        "port_name": "Out1",
+        "block_id": "ceb57a66-1a20-40d4-ae05-355fd678838a",
+        "port_id": "24b403ee-ef59-4997-a028-5c03899aa0ff"
+      },
+      "source": {
+        "port_name": "Выход1",
+        "block_id": "63bed707-5cad-48eb-8f25-7cd66b256296",
+        "port_id": "965f664b-df65-4099-87c8-e1b6f9b6c953"
+      },
+      "view": {
+        "line": {
+          "id": "76f0709f-59b8-46bc-90a0-106842d5740d",
+          "parentId": "",
+          "withBranch": true,
+          "title": "",
+          "points": [
+            {
+              "x": 1161.0,
+              "y": 306.0
+            }
+          ],
+          "sourceDirection": "RIGHT",
+          "targetDirection": "LEFT",
+          "branch": [
+            {
+              "id": "50d92e0a-5364-41fb-8f6a-93d6c1e9d913",
+              "parentId": "76f0709f-59b8-46bc-90a0-106842d5740d",
+              "withBranch": false,
+              "sourceId": "",
+              "targetId": "ceb57a66-1a20-40d4-ae05-355fd678838a",
+              "sourceDirection": "RIGHT",
+              "targetDirection": "LEFT",
+              "sourceOutput": "",
+              "targetInput": "24b403ee-ef59-4997-a028-5c03899aa0ff",
+              "title": "",
+              "points": [
+                {
+                  "x": 1161.0,
+                  "y": 306.0
+                }
+              ],
+              "isAcausal": false,
+              "titlePositions": []
+            },
+            {
+              "id": "466371cd-0084-4e64-af5b-109e7ba3d855",
+              "parentId": "76f0709f-59b8-46bc-90a0-106842d5740d",
+              "withBranch": false,
+              "sourceId": "",
+              "targetId": "eb941a6e-ef06-470c-8bb8-b000d237d4e3",
+              "sourceDirection": "BOTTOM",
+              "targetDirection": "LEFT",
+              "sourceOutput": "",
+              "targetInput": "683b768f-2542-46c2-8a6a-da9359ac52f1",
+              "title": "",
+              "points": [
+                {
+                  "x": 1161.0,
+                  "y": 306.0
+                },
+                {
+                  "x": 1161.0,
+                  "y": 358.0
+                },
+                {
+                  "x": 526.0,
+                  "y": 358.0
+                },
+                {
+                  "x": 526.0,
+                  "y": 328.0
+                }
+              ],
+              "isAcausal": false,
+              "titlePositions": []
+            }
+          ],
+          "lineFromBranch": false,
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    },
+    "54452a64-f630-4a44-bc51-88e7397a4f1c": {
+      "type": "block",
+      "blockPath": "/Basic/Ports & Subsystems/Out1",
+      "blockID": "54452a64-f630-4a44-bc51-88e7397a4f1c",
+      "blockType": "Outport",
+      "blockName": "e(t)",
+      "blockValues": {
+        "PortDimensions": "-1",
+        "reference_block_id": "cea65474-3302-487c-b2f0-e360762b2f99",
+        "OutDataTypeStr": "Inherit: auto",
+        "reference_port_id": "cea65474-3302-487c-b2f0-e360762b2f99",
+        "InitialOutput": "()",
+        "PortNumber": "2",
+        "IconDisplay": "PortNumber",
+        "SampleTime": "-1",
+        "EnabledState": "held",
+        "SignalType": "auto"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [
+        {
+          "portID": "b705e59f-7307-43f4-8309-c5f094cd969a",
+          "portType": "",
+          "portName": "Out1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockOutputs": [],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 152.0,
+          "left": 1188.0,
+          "width": 30.0,
+          "height": 20.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "b705e59f-7307-43f4-8309-c5f094cd969a",
+              "orientation": "in",
+              "position": "left",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "01e0e08e-dc65-4231-9fb6-7409f52fb586": {
+      "type": "block",
+      "blockPath": "/Basic/Sources/Constant",
+      "blockID": "01e0e08e-dc65-4231-9fb6-7409f52fb586",
+      "blockType": "Constant",
+      "blockName": "T_env",
+      "blockValues": {
+        "Value": "1.0",
+        "OutDataTypeStr": "Inherit: auto",
+        "SampleTime": "Inf"
+      },
+      "hiddenBlockValues": {},
+      "acausalPorts": [],
+      "blockInputs": [],
+      "blockOutputs": [
+        {
+          "portID": "1e5f0383-f7bc-4762-a27c-f9633e073f30",
+          "portType": "",
+          "portName": "Output_1",
+          "isLogged": false,
+          "showSignalValueLabel": false
+        }
+      ],
+      "blockState": "Base",
+      "linked": false,
+      "commented": "off",
+      "view": {
+        "block": {
+          "top": 211.0,
+          "left": 881.0,
+          "width": 30.0,
+          "height": 30.0,
+          "rotate": 0.0,
+          "withInversion": false,
+          "preserveBlockSize": false,
+          "nested": false,
+          "connectors": [
+            {
+              "id": "1e5f0383-f7bc-4762-a27c-f9633e073f30",
+              "orientation": "out",
+              "position": "right",
+              "offset": 0.5,
+              "value": ""
+            }
+          ],
+          "colors": {
+            "background": null,
+            "backgroundBrightness": 100,
+            "border": null,
+            "borderBrightness": 100
+          },
+          "isBlockNameVisible": true,
+          "titleSide": "bottom"
+        }
+      },
+      "logPhysicalVariables": false
+    },
+    "ea94bb8a-7727-4e71-b043-83f6ffc2041b": {
+      "type": "line",
+      "destination": {
+        "port_name": "Out1",
+        "block_id": "54452a64-f630-4a44-bc51-88e7397a4f1c",
+        "port_id": "b705e59f-7307-43f4-8309-c5f094cd969a"
+      },
+      "source": {
+        "port_name": "main_out",
+        "block_id": "eb941a6e-ef06-470c-8bb8-b000d237d4e3",
+        "port_id": "567879da-f9aa-4c56-8ca6-465db67b47b3"
+      },
+      "view": {
+        "line": {
+          "id": "ea94bb8a-7727-4e71-b043-83f6ffc2041b",
+          "parentId": "",
+          "withBranch": false,
+          "title": "",
+          "points": [],
+          "sourceDirection": null,
+          "targetDirection": null,
+          "branch": [],
+          "lineFromBranch": true,
+          "isAcausal": false,
+          "titlePositions": []
+        }
+      },
+      "lineValues": null
+    }
+  },
+  "type": "root_system",
+  "parent": null,
+  "readonly": false,
+  "model_path": "termo_reg_1",
+  "protected": false,
+  "storage": {
+    "modelViewSettings": {
+      "offsetX": 185.8427737276707,
+      "offsetY": 159.88610401802617,
+      "scale": 0.7499999999999998
+    }
+  },
+  "chart_symbol_table": [],
+  "should_arrange": false
+}

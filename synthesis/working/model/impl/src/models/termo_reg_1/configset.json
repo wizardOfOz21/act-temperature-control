@@ -1,0 +1,49 @@
+{
+  "active": "Configuration",
+  "sets": {
+    "Configuration": {
+      "Components": {
+        "Codegen": {
+          "EnableMultiTasking": false,
+          "GenerateComments": true,
+          "CreateCFunction": false,
+          "DefaultParameterBehavior": "Inlined",
+          "TargetHardware": "C"
+        },
+        "Solver": {
+          "AbsTol": "auto",
+          "FixedStep": "auto",
+          "InitialStep": "auto",
+          "MaxStep": "auto",
+          "MinStep": "auto",
+          "OutputOption": "false",
+          "OutputTimes": "1e-2",
+          "RelTol": "auto",
+          "SolverName": "Euler",
+          "SolverType": "fixed-step",
+          "StartTime": "0.0",
+          "StopTime": "10",
+          "SaveSignalsAtEvents": true,
+          "ZcThreshold": "1e-10",
+          "MaxConsecutiveMinStep": "10"
+        },
+        "RITM": {
+          "ritmDetectOverruns": true,
+          "ritmOVRMode": "Terminate",
+          "ritmOVRtoignore": 1,
+          "ritmCalculateTET": true,
+          "ritmProfile": false,
+          "ritmProfilePoints": 400,
+          "ritmCompilerFastRun": false,
+          "ritmExtModeNoWait": false,
+          "selectedMachine": null
+        },
+        "DataSource": {
+          "DataSourceType": "BaseWorkspace",
+          "DataDictionary": null,
+          "HasAccessToBaseWorkspace": true
+        }
+      }
+    }
+  }
+}

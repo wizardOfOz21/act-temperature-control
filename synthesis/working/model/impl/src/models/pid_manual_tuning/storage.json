@@ -1,0 +1,155 @@
+{
+  "bindMachine": "Engee",
+  "loggingData": {
+    "chartTabs": [
+      {
+        "id": "8306eb27-bd51-433c-80f2-ec4e51cd1ad5",
+        "title": "Симуляция"
+      }
+    ],
+    "needToCreateChart": false,
+    "saveToWorkspace": false,
+    "charts": [
+      {
+        "frameSize": 11.5,
+        "tabId": "8306eb27-bd51-433c-80f2-ec4e51cd1ad5",
+        "editLineSettingsData": null,
+        "settings": {
+          "spectrumAnalyzer": {
+            "fftLength": "1024",
+            "method": "filter-bank",
+            "timeResolution": "0.001",
+            "viewType": "spectrum",
+            "frequencySpan": "full",
+            "fullScale": "1",
+            "windowLength": "1024",
+            "overlapPercent": "0",
+            "timeResolutionSource": "auto",
+            "startFrequency": "-5000",
+            "fullScaleSource": "auto",
+            "frequencyResolution": "rbw",
+            "vbw": "10",
+            "sidelobeAttenuation": "60",
+            "rbwSource": "auto",
+            "frequencyOffset": "0",
+            "plotAsTwoSidedSpectrum": false,
+            "spectrumType": "power",
+            "averagingMethod": "exponential",
+            "vbwSource": "auto",
+            "timeSpanSource": "auto",
+            "spectrogramChannel": "1",
+            "centerFrequency": "0",
+            "units": "dbm",
+            "rbw": "9.76",
+            "window": "hann",
+            "timeSpan": "0.1",
+            "referenceLoad": "1",
+            "span": "10000",
+            "sampleRate": "10000",
+            "frequencyScale": "linear",
+            "fftLengthSource": "auto",
+            "forgettingFactor": "0.9",
+            "stopFrequency": "5000"
+          },
+          "general": {
+            "axis": {
+              "x": {
+                "logType": false,
+                "side": "bottom",
+                "limitTo": 0,
+                "limitFrom": 0,
+                "title": "",
+                "limitAuto": true
+              }
+            }
+          },
+          "eyeDiagramSettings": {
+            "sampleOffset": 0,
+            "symbolsPerTrace": 2,
+            "traceToDisplay": 40,
+            "samplesPerSymbol": 8,
+            "plotImaginaryAxes": false
+          },
+          "constellationSettings": {
+            "referencePoints": {
+              "showlegend": false,
+              "marker": {
+                "color": "#CF222E",
+                "symbol": "cross-dot",
+                "size": 6
+              },
+              "mode": "markers",
+              "x": [
+                "1.000000000000",
+                "-1.000000000000"
+              ],
+              "y": [
+                "0.000000000000",
+                "0.000000000000"
+              ]
+            },
+            "offset": 0,
+            "referenceConstellation": "BPSK",
+            "referencePhaseOffset": "0",
+            "referenceAmplitude": "1",
+            "symbolsToDisplayString": "Frame length",
+            "samplesPerSymbol": "1",
+            "symbolsToDisplay": "Infinity",
+            "referenceAmplitudeMethod": "averagePower"
+          },
+          "intensityScopeSettings": {
+            "colorScaleTitle": "",
+            "timeStep": "Auto",
+            "timeInterval": "Auto",
+            "xOffset": "0",
+            "range": null,
+            "showColorScale": true,
+            "xStep": "1",
+            "colorScale": "Jet",
+            "colorScalePosition": "right",
+            "colorScaleFontSize": 12,
+            "splitMode": "auto"
+          }
+        },
+        "range": [
+          -1.5,
+          10,
+          -1,
+          1
+        ],
+        "isAutoRange": true,
+        "id": "99601279-78b2-470b-a77e-fc94813913ec",
+        "wasExtended": false,
+        "showPhysVariables": [],
+        "isLoading": false,
+        "needTriggerAutoRange": true,
+        "editSettingsMode": false,
+        "type": "BY_TIME",
+        "showPorts": []
+      }
+    ],
+    "ports": [
+      {
+        "subsystemId": "01c4102b-99a4-4c09-a3cc-f80cc036c1b4",
+        "blockId": "513bcc6f-ec0c-48b4-a1f6-53303d0d9a7c",
+        "title": "T_nom(t)",
+        "portId": "c177d0a1-037b-4ff0-b50f-9dbb1f87d58f",
+        "visualize": false,
+        "variableName": ""
+      },
+      {
+        "subsystemId": "01c4102b-99a4-4c09-a3cc-f80cc036c1b4",
+        "isDashboardLogger": false,
+        "blockId": "5c315ba3-a9f2-4f20-8276-58eece6a4e0a",
+        "title": "T(t)",
+        "portId": "9568e15c-f5ff-4743-ae3e-76dd6b2bdc58",
+        "visualize": false,
+        "variableName": ""
+      }
+    ],
+    "physicalVariables": {
+      "selectedBlocks": [],
+      "loggingType": "selectedBlocks"
+    }
+  }
+}

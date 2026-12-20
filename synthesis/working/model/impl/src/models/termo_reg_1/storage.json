@@ -1,0 +1,27 @@
+{
+  "loggingChartsAxesMode": [
+    {
+      "mode": "base",
+      "chartId": "6d4bfede-fefd-4b87-bb9a-6ae8350c941f"
+    }
+  ],
+  "debuggingInfo": {
+    "selectedSampleTimeSignals": null,
+    "SampleTimeColors": false,
+    "saveToWorkspace": false,
+    "SampleRateTable1PMode": false,
+    "ShowLineDimensions": false,
+    "SavePhysicalVariableInitializationResults": false,
+    "ShowSignalValueLabels": false,
+    "SelectedSampleTime": null,
+    "EnablePacing": false,
+    "ChartPacingRate": 0,
+    "HighlightNonScalar": false,
+    "physicalVariablesLoggingType": "selectedBlocks",
+    "SampleTimeAnnotations": false,
+    "ShowPortDataTypes": false,
+    "isSequenceHighlight": false,
+    "SelectedTypeSamplingRate": "None",
+    "PacingRate": 1
+  }
+}
