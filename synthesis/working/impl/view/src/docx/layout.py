@@ -1,7 +1,9 @@
 """Word layout for the practice report. Keep Pandoc's editable body and math."""
+import re
+
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH as Align, WD_TAB_ALIGNMENT as Tab
+from docx.enum.text import WD_ALIGN_PARAGRAPH as Align, WD_TAB_ALIGNMENT as Tab, WD_TAB_LEADER as Leader
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
@@ -26,6 +28,7 @@ def compose(path, data, emblem):
     body = doc.paragraphs
     if not body:
         raise ValueError("В модели нет текста отчёта")
+    contents = False
     for p in body:
         heading = p.style.name.startswith("Heading")
         p.alignment = Align.CENTER if heading else Align.JUSTIFY
@@ -33,6 +36,16 @@ def compose(path, data, emblem):
         fmt.first_line_indent = Cm(0 if heading else 1.25)
         fmt.line_spacing = 1.5
         fmt.space_before = fmt.space_after = Pt(0)
+        if heading:
+            contents = p.text == "СОДЕРЖАНИЕ"
+            if contents:
+                fmt.space_after = Pt(12)
+        elif contents and p.text.endswith("—"):
+            p.alignment = Align.LEFT
+            fmt.first_line_indent = Cm(0)
+            fmt.left_indent = Cm(0.7 if re.match(r"^\d+\.\d+", p.text) else 0)
+            fmt.tab_stops.add_tab_stop(Cm(16.5), Tab.RIGHT, Leader.DOTS)
+            p.text = p.text[:-1] + "\t—"
         for run in p.runs:
             run.font.name = "Times New Roman"
             run.font.size = Pt(14)

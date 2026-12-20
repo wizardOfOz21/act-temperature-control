@@ -10,8 +10,8 @@ import sys
 VIEW = Path(__file__).resolve().parents[1]
 MODEL = VIEW.parent / "model/report"
 BUILD = VIEW / "build"
-DOCX = BUILD / "report.docx"
-STAMP = BUILD / "report.docx.sha256"
+DOCX = BUILD / "draft.docx"
+STAMP = DOCX.with_suffix(".docx.sha256")
 
 
 def digest(path):
@@ -45,7 +45,7 @@ def main():
     sys.path.insert(0, str(VIEW / "src/docx"))
     from layout import compose
     with tempfile.TemporaryDirectory(prefix="act-report-") as tmp:
-        draft = Path(tmp) / "report.docx"
+        draft = Path(tmp) / DOCX.name
         subprocess.run(["pandoc", "-f", "latex", "full.tex", "-o", draft], cwd=MODEL, check=True)
         compose(draft, details(), emblem)
         if before != digest(DOCX):
