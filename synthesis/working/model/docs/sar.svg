@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="755" viewBox="0 0 1660 755" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Система автоматического регулирования (САР)</title>
+  <desc id="desc">Замкнутая система с отрицательной обратной связью. Из задания вычитается измеренное значение регулируемой величины. Регулятор по ошибке формирует воздействие на объект. Датчик возвращает результат измерения к элементу сравнения.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#203653" d="M0 1 11 6 0 11Z"/>
+    </marker>
+    <marker id="disturbance" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#b55313" d="M0 1 11 6 0 11Z"/>
+    </marker>
+    <marker id="return" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#67509b" d="M0 1 11 6 0 11Z"/>
+    </marker>
+    <style>
+      .violet {fill:#67509b}
+      .feedback {fill:none;stroke:#67509b;stroke-width:3.5;marker-end:url(#return)}
+      .var {font-style:italic;font-size:27px}
+      text {font-family:Arial,'DejaVu Sans',sans-serif;text-anchor:middle;font-size:22px;fill:#172f4b}
+      .bold {font-weight:700}
+      .abbr {font-size:29px;font-weight:700}
+      .signal {fill:none;stroke:#203653;stroke-width:3.5;marker-end:url(#arrow)}
+      .blue {fill:#174f99}
+      .teal {fill:#006963}
+      .amber {fill:#a4460c}
+    </style>
+  </defs>
+  <rect width="1660" height="755" fill="white"/>
+  <rect id="system" x="205" y="187" width="1160" height="447" rx="20" fill="#f8fafc" stroke="#8192a8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g id="goal">
+    <rect x="764" y="26" width="437" height="60" rx="12" fill="#fff6d8" stroke="#b8871b" stroke-width="2"/>
+    <text x="982" y="65" style="font-size:24px;fill:#795409" class="bold">Цель регулирования</text>
+    <text x="982" y="119" style="fill:#795409">Поддерживать y(t)
+      <tspan x="982" dy="28">вблизи задания r(t)</tspan>
+    </text>
+    <path d="M982 162V235" stroke="#a47511" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M972 227L982 238 992 227" fill="none" stroke="#a47511" stroke-width="3"/>
+  </g>
+  <g id="disturbance-input">
+    <text x="1225" y="119" class="amber">Возмущающее<tspan x="1225" dy="28">воздействие d(t)</tspan></text>
+    <path d="M1225 162V239" stroke="#b55313" stroke-width="3.5" marker-end="url(#disturbance)"/>
+  </g>
+  <g id="reference">
+    <text x="110" y="328" class="var">r(t)</text>
+    <text x="110" y="362" class="bold">Задание</text>
+    <path class="signal" d="M28 390H250"/>
+  </g>
+  <g id="comparison">
+    <text x="284" y="267" class="bold">Элемент<tspan x="284" dy="28">сравнения</tspan></text>
+    <circle cx="284" cy="390" r="33" fill="white" stroke="#203653" stroke-width="2.5"/>
+    <text x="272" y="397" class="bold" style="font-size:26px">+</text>
+    <text x="287" y="418" class="bold violet" style="font-size:26px">−</text>
+    <path class="signal" d="M318 390H514"/>
+    <text x="416" y="328" class="var">e(t)</text>
+    <text x="416" y="362">Ошибка</text>
+    <text x="415" y="436" class="bold">e = r − y<tspan dy="5" font-size="16">m</tspan><tspan dy="-5">&#8203;</tspan></text>
+  </g>
+  <g id="controller">
+    <rect x="515" y="240" width="254" height="212" rx="12" fill="#e7f1ff" stroke="#3067aa" stroke-width="2.5"/>
+    <text x="642" y="300" class="blue bold" style="font-size:28px">Регулятор</text>
+    <text x="642" y="339">УУ</text>
+    <path d="M535 362H749" stroke="#9bbbe1" stroke-width="1.5"/>
+    <text x="642" y="397" class="blue">Закон<tspan x="642" dy="28">регулирования</tspan></text>
+  </g>
+  <g id="control">
+    <text x="864" y="300" class="var">u(t)</text>
+    <text x="864" y="334">Управляющее<tspan x="864" dy="28">воздействие</tspan></text>
+    <path class="signal" d="M770 390H958"/>
+  </g>
+  <g id="plant">
+    <rect x="959" y="240" width="289" height="212" rx="12" fill="#e1f5f0" stroke="#148579" stroke-width="2.5"/>
+    <text x="1104" y="314" class="teal bold" style="font-size:26px">Объект<tspan x="1104" dy="34">регулирования</tspan></text>
+    <text x="1104" y="399">ОУ</text>
+  </g>
+  <g id="outputs">
+    <text x="1500" y="215" class="bold">Дополнительные<tspan x="1500" dy="29">величины (ДВ)</tspan></text>
+    <path class="signal" d="M1249 269H1630"/>
+    <text x="1500" y="330" class="bold">Регулируемая<tspan x="1500" dy="30">величина y(t)  (ЦВ)</tspan></text>
+    <path class="signal" d="M1249 390H1630"/>
+  </g>
+  <g id="feedback">
+    <circle cx="1310" cy="390" r="7" fill="#67509b"/>
+    <path class="feedback" d="M1310 390V537H970"/>
+    <rect x="680" y="495" width="289" height="84" rx="12" fill="#f0ebfc" stroke="#67509b" stroke-width="2.5"/>
+    <text x="824" y="546" class="violet bold" style="font-size:26px">Датчик</text>
+    <path class="feedback" d="M679 537H284V424"/>
+    <text x="480" y="515" class="violet">Измеренное значение y<tspan dy="5" font-size="16">m</tspan><tspan dy="-5">&#8203;</tspan>(t)</text>
+    <text x="1135" y="565" class="violet bold">Отрицательная<tspan x="1135" dy="28">обратная связь (ОС)</tspan></text>
+  </g>
+  <text x="830" y="706" class="bold" style="font-size:38px">Система автоматического регулирования (САР)</text>
+</svg>
