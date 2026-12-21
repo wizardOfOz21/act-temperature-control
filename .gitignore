@@ -1,3 +1,5 @@
+.DS_Store
+
 /sources/proprietary.txt
 /sources/_cache/SRC-001/
 /sources/_cache/SRC-006/
@@ -10,6 +12,9 @@
 /sources/_cache/SRC-013/
 /sources/_cache/SRC-021/
 /sources/_cache/SRC-022/
+/sources/_cache/SRC-023/
+/sources/_cache/SRC-024/
+/sources/_cache/SRC-025/
 /sources/local/SRC-002/
 /sources/local/SRC-003/
 /sources/local/SRC-004/
