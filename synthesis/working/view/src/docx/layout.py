@@ -25,6 +25,26 @@ def compose(path, data, emblem):
     normal.font.name = "Times New Roman"
     normal.font.size = Pt(14)
     normal.paragraph_format.space_before = normal.paragraph_format.space_after = Pt(0)
+    for table in doc.tables:
+        table.autofit = False
+        borders = OxmlElement("w:tblBorders")
+        for side in ("top", "bottom", "left", "right", "insideH", "insideV"):
+            rule = OxmlElement("w:" + side)
+            rule.set(qn("w:val"), "single")
+            rule.set(qn("w:sz"), "4")
+            borders.append(rule)
+        table._tbl.tblPr.append(borders)
+        for column in table.columns:
+            column.width = Cm(16.4 / len(table.columns))
+            for cell in column.cells:
+                cell.width = column.width
+                for p in cell.paragraphs:
+                    p.alignment = Align.CENTER
+                    p.paragraph_format.line_spacing = 1.25
+                    p.paragraph_format.first_line_indent = Cm(0)
+                    for run in p.runs:
+                        run.font.name = "Times New Roman"
+                        run.font.size = Pt(12)
     body = doc.paragraphs
     if not body:
         raise ValueError("В модели нет текста отчёта")
@@ -78,6 +98,10 @@ def compose(path, data, emblem):
             fmt.keep_with_next = not p.text.startswith("Рисунок ")
             if not fmt.keep_with_next:
                 fmt.space_after = Pt(10)
+        elif p.text.startswith("Таблица ") or p.text == "Параметры регулятора и результаты моделирования":
+            fmt.first_line_indent = Cm(0)
+            fmt.keep_with_next = True
+            p.alignment = Align.LEFT if p.text.startswith("Таблица ") else Align.CENTER
         elif display is not None:
             # Inline OMML between a centred tab and a right-aligned equation number.
             if previous is not None:
