@@ -89,6 +89,11 @@ function tune_pid()
 end
 trials = tune_pid()
 best_step = argmin(last.(trials))
-automatic = trials[best_step][1:3]
+best_unrestricted = trials[best_step][1:3]
+# Среди проверенных троек отдельно выбираем полный ПИД, как и при ручном подборе.
+pid_steps = findall(row->row[3]>0, trials)
+pid_step = pid_steps[argmin(last.(trials[pid_steps]))]
+automatic = trials[pid_step][1:3]
 println("Циглер — Никольс: ",zn)
 println("Лучшая проверенная тройка на шаге ",best_step,": ",trials[best_step])
+println("Полный ПИД на шаге ",pid_step,": ",trials[pid_step])

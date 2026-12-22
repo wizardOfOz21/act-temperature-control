@@ -15,7 +15,8 @@ function experiment(gains,stop)
     return (t=t,y=y,ts=ts,over=over)
 end
 cases = ["p"=>(80.,0.,0.),"pi"=>(80.,0.8,0.),"pi2"=>(80.,0.4,0.),
-         "manual"=>(80.,0.4,50.),"zn"=>zn,"adjusted"=>(zn[1],0.5,zn[3]),"auto"=>automatic]
+         "manual"=>(80.,0.4,50.),"zn"=>zn,"adjusted"=>(zn[1],0.5,zn[3]),"auto"=>automatic,
+         "unrestricted"=>best_unrestricted]
 function compare_runs(cases)
     runs = Dict()
     for (name,gains) in cases
@@ -30,7 +31,7 @@ runs = compare_runs(cases)
 
 # Дополнительные проверки и экспорт записей по запросу.
 function verify_horizon()
-    for (name,gains) in cases[[4,6,7]]
+    for (name,gains) in cases[[4,6,7,8]]
         extended = experiment(gains,2*horizon)
         base = runs[name]
         println(name," ",extended.ts," ",extended.over," ",extended.y[end])

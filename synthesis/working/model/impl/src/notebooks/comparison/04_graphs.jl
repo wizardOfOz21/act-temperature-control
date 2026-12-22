@@ -11,7 +11,7 @@ function show_curves(names)
 end
 show_curves(["p","pi","pi2","manual"])
 show_curves(["zn","adjusted"])
-show_curves(["manual","adjusted","auto"])
+show_curves(["manual","adjusted","auto","unrestricted"])
 
 losses = last.(trials)
 progress_plot = scatter(eachindex(losses),losses,xlabel="Номер расчёта",ylabel="J",
