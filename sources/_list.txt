@@ -20,7 +20,7 @@ SRC-013 ●: Лекция 8.pdf – sources/_cache/SRC-013/Лекция 8.pdf | 
 # Engee
 SRC-014 ○: Стартовая страница Engee – https://start.engee.com/
 SRC-015 ○: Канал «Engee на старт!» – https://t.me/engee_com
-SRC-016 ○: Документация Engee – https://engee.com/helpcenter/stable/ru/index.html
+SRC-016 ●: Документация Engee – https://engee.com/helpcenter/stable/ru/index.html | Тип: электронная документация | Последнее чтение: 2026-12-22 09:57:29 | Версия: stable | Границы чтения: интерактивные скрипты, блок-схемы, программное управление моделированием, блок ПИД-регулятора.
 SRC-017 ○: Чат поддержки пользователей Engee – https://t.me/engee_julia_chat
 SRC-018 ○: Примеры и проекты сообщества Engee – https://engee.com/community/ru/catalogs/projects
 SRC-019 ○: ПИД-регулятор в АСУ ТП. Управление температурой в Engee — видео – https://rutube.ru/video/fe14352c00af88b4c0cd920580af4250/?utm_source=chatgpt.com
