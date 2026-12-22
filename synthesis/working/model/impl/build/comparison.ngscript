@@ -1,0 +1,135 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "kernelspec": {
+      "name": "ijulia-1.9",
+      "display_name": "IJulia 1.9.3",
+      "language": "julia"
+    },
+    "language_info": {
+      "name": "julia",
+      "file_extension": ".jl",
+      "version": "1.9.3"
+    },
+    "engee": {}
+  },
+  "cells": [
+    {
+      "id": "ac701000",
+      "cell_type": "code",
+      "source": [
+        "# Рабочий каталог — impl/build. В чистом сеансе откроем модель.\nusing DataFrames\nC, G, τ_exe, P_max = 1000.0, 10.0, 5.0, 1000.0\nT_amb, T_nom, T_0, P_0 = 20.0, 60.0, 20.0, 0.0\nmodel_name = \"pid_manual_tuning\"\nengee.open(model_name * \".engee\")\n"
+      ],
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Параметры",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ac701001",
+      "cell_type": "code",
+      "source": [
+        "# Исходные данные из первой ячейки. Шаг совпадает с настройкой решателя Engee.\nh, horizon, Nfilter = 0.01, 600.0, 4.0\n# По касательной к отклику на ступень мощности P_max при разомкнутом контуре.\nfunction reaction(C,G,b,U)\n    a = C/G\n    ti = a*b*log(a/b)/(a-b)\n    rise = U/G*(1-(a*exp(-ti/a)-b*exp(-ti/b))/(a-b))\n    m = U/G*(exp(-ti/a)-exp(-ti/b))/(a-b)\n    L = ti-rise/m\n    kp = 1.2*U/(m*L)\n    return (kp,kp/(2*L),kp*L/2)\nend\nzn = reaction(C,G,τ_exe,P_max)\n\n# Вспомогательный расчёт по (10). Все производные берутся в начале шага.\nfunction estimate(gains,C,G,b,U,Ta,r,h,stop,N)\n    kp,ki,kd = gains\n    T,P,I,z = Ta,0.0,0.0,0.0\n    peak,last = T,-1\n    count = round(Int,stop/h)\n    for k in 0:count\n        peak = max(peak,T)\n        e = r-T\n        abs(e)>0.05*(r-Ta) && (last=k)\n        dz = N*(e-z)\n        v = clamp(kp*e+ki*I+kd*dz,0.0,U)\n        T += h*(P-G*(T-Ta))/C\n        P += h*(v-P)/b\n        I += h*e\n        z += h*dz\n    end\n    return (last==count ? Inf : (last+1)*h, 100*max(0.0,peak-r)/(r-Ta))\nend\nfunction train_and_select()\n    # В координатах, делённых на шаги сетки, у каждого центра восемь\n    # равноудалённых ближайших соседей — вершины соответствующей ячейки.\n    q = [estimate((50*p,i/10,100*d),C,G,τ_exe,P_max,T_amb,T_nom,h,horizon,Nfilter)\n         for p in 1:8, i in 1:10, d in 0:8]\n    best = (Inf,Inf)\n    choice = (0.0,0.0,0.0)\n    for p in 1:7, i in 1:9, d in 1:8\n        near = @view q[p:p+1,i:i+1,d:d+1]\n        all(x->isfinite(x[1]),near) || continue\n        pred = (sum(x->round(Int,x[1]/h),near)*h/8,sum(last,near)/8)\n        if pred < best\n            best,choice = pred,(50.0*p+25,(i+0.5)/10,100.0*d-50)\n        end\n    end\n    @assert isfinite(best[1])\n    return choice,best\nend\nautomatic, prediction = train_and_select()\nprintln(\"ZN = \",zn,\"  kNN = \",automatic,\"  прогноз = \",prediction)\n"
+      ],
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Расчёт настроек",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": false,
+            "isAutoplayActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ac701002",
+      "cell_type": "code",
+      "source": [
+        "# Контрольные запуски в Engee. Не перезаписываем файл модели.\nfunction experiment(gains,stop)\n    kp,ki,kd = gains\n    engee.set_param!(model_name*\"/PID-controller\",\"P\"=>Float64(kp),\"I\"=>Float64(ki),\n                    \"D\"=>Float64(kd),\"N\"=>Nfilter)\n    engee.set_param!(model_name,\"StopTime\"=>Int(stop))\n    result = engee.run(model_name;verbose=false)\n    data = collect(result[\"T(t)\"])\n    t,y = data.time,data.value\n    @assert abs(first(t))<1e-7 && abs(last(t)-stop)<1e-5\n    @assert abs(first(y)-T_0)<1e-6 && all(isfinite,y)\n    out = findlast(x->abs(x-T_nom)>0.05*(T_nom-T_0),y)\n    ts = isnothing(out) ? 0.0 : out==length(y) ? Inf : t[out+1]\n    over = 100*max(0.0,maximum(y)-T_nom)/(T_nom-T_0)\n    return (t=t,y=y,ts=ts,over=over)\nend\ncases = [\"p\"=>(80.,0.,0.),\"pi\"=>(80.,0.8,0.),\"pi2\"=>(80.,0.4,0.),\n         \"manual\"=>(80.,0.4,50.),\"zn\"=>zn,\"adjusted\"=>(zn[1],0.5,zn[3]),\"auto\"=>automatic]\nfunction compare_runs(cases)\n    runs = Dict()\n    for (name,gains) in cases\n        a = experiment(gains,horizon)\n        runs[name] = a\n        println(name,\" \",round.([a.ts,a.over,maximum(a.y),last(a.y)],digits=5))\n        flush(stdout)\n    end\n    return runs\nend\nruns = compare_runs(cases)\n"
+      ],
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Проверка в Engee",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ac701003",
+      "cell_type": "code",
+      "source": [
+        "using Plots\nfunction show_curves(names)\n    p = plot(xlabel=\"Время, с\",ylabel=\"Температура, °C\",legend=:bottomright)\n    hspan!(p,[58.0,62.0],alpha=0.12,label=\"Полоса допуска\")\n    hline!(p,[T_nom],color=:black,linestyle=:dash,label=\"Уставка\")\n    for name in names\n        a = runs[name]\n        plot!(p,a.t,a.y,label=name,linewidth=2)\n    end\n    display(p)\nend\nshow_curves([\"p\",\"pi\",\"pi2\",\"manual\"])\nshow_curves([\"zn\",\"adjusted\"])\nshow_curves([\"manual\",\"adjusted\",\"auto\"])\n"
+      ],
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Графики",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    }
+  ]
+}

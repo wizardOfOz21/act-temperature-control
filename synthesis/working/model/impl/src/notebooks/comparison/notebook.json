@@ -1,0 +1,131 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "kernelspec": {
+      "name": "ijulia-1.9",
+      "display_name": "IJulia 1.9.3",
+      "language": "julia"
+    },
+    "language_info": {
+      "name": "julia",
+      "file_extension": ".jl",
+      "version": "1.9.3"
+    },
+    "engee": {}
+  },
+  "cells": [
+    {
+      "id": "ac701000",
+      "cell_type": "code",
+      "source": null,
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Параметры",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      },
+      "file": "01_setup.jl"
+    },
+    {
+      "id": "ac701001",
+      "cell_type": "code",
+      "source": null,
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Расчёт настроек",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": false,
+            "isAutoplayActive": true
+          }
+        }
+      },
+      "file": "02_design.jl"
+    },
+    {
+      "id": "ac701002",
+      "cell_type": "code",
+      "source": null,
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Проверка в Engee",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      },
+      "file": "03_run.jl"
+    },
+    {
+      "id": "ac701003",
+      "cell_type": "code",
+      "source": null,
+      "execution_count": null,
+      "outputs": [],
+      "metadata": {
+        "name": "Графики",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": false,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      },
+      "file": "04_graphs.jl"
+    }
+  ]
+}
