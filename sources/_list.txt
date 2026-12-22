@@ -35,3 +35,6 @@ SRC-029 ●: Ким Д. П. Теория автоматического упра
 
 # Машинное обучение
 SRC-030 ●: Dalpiaz D. Basics of Statistical Learning – https://statisticallearning.org/nonparametric-regression.html | Тип: электронный учебник | Последнее чтение: 2026-12-22 10:46:18 | Версия: веб-издание на дату чтения | Границы чтения: непараметрическая регрессия методом ближайших соседей.
+SRC-031 ●: Frazier P. I. A Tutorial on Bayesian Optimization – https://arxiv.org/abs/1807.02811 | Тип: электронный ресурс | Последнее чтение: 2026-12-22 12:16:22 | Версия: 2018 | Границы чтения: регрессия на основе гауссовского процесса и ожидаемое улучшение.
+SRC-032 ●: BayesianOptimization.jl – https://github.com/jbrea/BayesianOptimization.jl | Тип: электронный ресурс | Последнее чтение: 2026-12-22 12:16:22 | Версия: README и реализация BOpt | Границы чтения: инициализация, выбор точки и обновление модели.
+SRC-033 ●: GaussianProcesses.jl – https://github.com/STOR-i/GaussianProcesses.jl | Тип: электронный ресурс | Последнее чтение: 2026-12-22 12:16:22 | Версия: README | Границы чтения: описание пакета.

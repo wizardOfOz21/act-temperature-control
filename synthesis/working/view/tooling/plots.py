@@ -67,3 +67,44 @@ def render(data, tmp):
          [("zn","До корректировки"),("adjusted","После корректировки")])
     draw("comparison",range(50,101,5),range(56,64),
          [("manual","Ручная"),("adjusted","С корректировкой"),("auto","Автоматическая")])
+
+
+def render_search(data, tmp):
+    with data.open() as stream:
+        scores = [float(row["loss"]) for row in csv.DictReader(stream)]
+    assert len(scores) == 40 and all(math.isfinite(v) for v in scores)
+    # log(1 + J) spaces the ticks so that small improvements remain visible.
+    top = math.ceil(max(scores))
+    def x(i):
+        return 108 + (i-1)*1260/39
+    def y(v):
+        return 495 - 380*math.log1p(v)/math.log1p(top)
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="610">',
+             '<rect width="1440" height="610" fill="white"/>']
+    def label(a,b,text,color="#172d3e"):
+        parts.append(f'<text x="{a}" y="{b}" text-anchor="middle" font-family="Times New Roman" font-size="34" fill="{color}">{text}</text>')
+    def line(a,b,c,d,color="#ccd6df",stroke=2):
+        parts.append(f'<path d="M{a},{b} L{c},{d}" stroke="{color}" stroke-width="{stroke}"/>')
+    parts.append(f'<rect x="92" y="106" width="{x(8.5)-92}" height="389" fill="#e9f1f9"/>')
+    label(215,81,"Начальная выборка")
+    label(855,81,"Последовательный выбор настроек")
+    label(55,94,"J")
+    for v in [0,0.5,1,2,4,8,12]:
+        if v <= top:
+            line(92,y(v),1380,y(v))
+            label(54,y(v)+10,str(v).replace(".",","))
+    line(92,495,1380,495,"#203653",3)
+    line(92,106,92,495,"#203653",3)
+    for i in [1,4,8,12,16,20,24,28,32,36,40]:
+        label(x(i),539,i)
+    label(736,589,"Номер расчёта")
+    best = scores[0]
+    for i,v in enumerate(scores,1):
+        if i>1:
+            line(x(i-1),y(best),x(i),y(best),"#ba4625",5)
+            line(x(i),y(best),x(i),y(min(v,best)),"#ba4625",5)
+        best = min(v,best)
+    for i,v in enumerate(scores,1):
+        parts.append(f'<circle cx="{x(i)}" cy="{y(v)}" r="8" fill="#16558b" stroke="white" stroke-width="2"/>')
+    subprocess.run(["rsvg-convert","-w","2400","-o",tmp/"search.png"],
+                   input=("".join(parts)+"</svg>").encode(),check=True)

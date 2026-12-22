@@ -29,7 +29,8 @@ def details():
 
 
 def render_figures(tmp):
-    from plots import render
+    from plots import render, render_search
+    render_search(MODEL / "data/trials.csv", tmp)
     render(MODEL / "data/engee.csv.gz", tmp)
     for name in ("engee-overview", "engee-chamber", "engee-heater"):
         (tmp / f"{name}.png").write_bytes((MODEL.parent / f"docs/{name}.png").read_bytes())

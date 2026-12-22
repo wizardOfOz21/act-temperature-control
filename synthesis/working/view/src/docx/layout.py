@@ -131,7 +131,7 @@ def compose(path, data, emblem):
             p._p.append(display.find(qn("m:oMath")))
             p.add_run(f"\t({equation})")
             fmt.keep_with_next = True
-        elif p.text.startswith("Воспользуемся методом ближайших соседей"):
+        elif p.text.startswith("Воспользуемся методом байесовской оптимизации"):
             fmt.page_break_before = True
         elif p.text.startswith("где "):
             fmt.keep_together = True
