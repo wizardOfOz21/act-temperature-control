@@ -35,6 +35,10 @@ def render_figures(tmp):
         ("stabilization", 0, 570),
         ("thermo-sar-simple", 70, 475),
         ("thermo-sar", 70, 682),
+        ("pid-p", 0, 404),
+        ("pid-i", 0, 404),
+        ("pid-d", 0, 404),
+        ("temperature-quality", 0, 570),
     ):
         svg = ET.parse(MODEL.parent / f"docs/{name}.svg").getroot()
         svg.set("viewBox", f"0 {top} {svg.get('width')} {bottom - top}")
