@@ -12,6 +12,18 @@ function reaction(C,G,b,U)
 end
 zn = reaction(C,G,τ_exe,P_max)
 
+# Пакеты требуют другую версию ForwardDiff, чем системный образ Engee.
+# Julia запускается с собственным проектом, без изменения окружения Engee.
+bo_program = raw"""
+import Pkg
+withenv("JULIA_PKG_PRECOMPILE_AUTO"=>"0") do
+    Pkg.add([Pkg.PackageSpec(name="BayesianOptimization",version="0.2.5"),
+             Pkg.PackageSpec(name="GaussianProcesses",version="0.12.5")]; io=devnull)
+end
+using BayesianOptimization, GaussianProcesses, Random, LinearAlgebra
+BLAS.set_num_threads(1)
+Random.seed!(2026)
+C,G,b,U,Ta,r,h,stop,N = parse.(Float64, ARGS)
 # Вспомогательный расчёт по (10). Все производные берутся в начале шага.
 function estimate(gains,C,G,b,U,Ta,r,h,stop,N)
     kp,ki,kd = gains
@@ -31,23 +43,52 @@ function estimate(gains,C,G,b,U,Ta,r,h,stop,N)
     end
     return (last==count ? Inf : (last+1)*h, 100*max(0.0,peak-r)/(r-Ta))
 end
-function train_and_select()
-    # В координатах, делённых на шаги сетки, у каждого центра восемь
-    # равноудалённых ближайших соседей — вершины соответствующей ячейки.
-    q = [estimate((50*p,i/10,100*d),C,G,τ_exe,P_max,T_amb,T_nom,h,horizon,Nfilter)
-         for p in 1:8, i in 1:10, d in 0:8]
-    best = (Inf,Inf)
-    choice = (0.0,0.0,0.0)
-    for p in 1:7, i in 1:9, d in 1:8
-        near = @view q[p:p+1,i:i+1,d:d+1]
-        all(x->isfinite(x[1]),near) || continue
-        pred = (sum(x->round(Int,x[1]/h),near)*h/8,sum(last,near)/8)
-        if pred < best
-            best,choice = pred,(50.0*p+25,(i+0.5)/10,100.0*d-50)
-        end
+
+# Нижняя граница времени входа в полосу при максимальной команде.
+function earliest()
+    T,P = Ta,0.0
+    for n in 0:round(Int,stop/h)
+        T >= r-0.05*(r-Ta) && return n
+        T += h*(P-G*(T-Ta))/C
+        P += h*(U-P)/b
     end
-    @assert isfinite(best[1])
-    return choice,best
+    error("За горизонт расчёта камера не успевает прогреться")
 end
-automatic, prediction = train_and_select()
-println("ZN = ",zn,"  kNN = ",automatic,"  прогноз = ",prediction)
+const n0 = earliest()
+const history = NTuple{6,Float64}[]
+function evaluate_pid(x)
+    gains = (50+350*x[1], 0.1+0.9*x[2], 800*x[3])
+    ts,over = estimate(gains,C,G,b,U,Ta,r,h,stop,N)
+    n = isfinite(ts) ? round(Int,ts/h) : round(Int,stop/h)+1
+    @assert n >= n0
+    loss = log1p(n-n0+over/(1+over))
+    push!(history,(gains...,ts,over,loss))
+    return loss
+end
+gp = ElasticGPE(3; mean=MeanConst(-2.0), kernel=SEArd(log.([0.35,0.25,0.35]),log(2.0)),
+                logNoise=log(0.001), capacity=64)
+opt = BOpt(evaluate_pid,gp,ExpectedImprovement(),NoModelOptimizer(),zeros(3),ones(3);
+           sense=BayesianOptimization.Min, initializer_iterations=8, maxiterations=40,
+           acquisitionoptions=(method=:LD_LBFGS,restarts=12,maxeval=200,maxtime=Inf),
+           verbosity=BayesianOptimization.Silent)
+result = boptimize!(opt)
+@assert length(history)==40 && minimum(last,history)==result.observed_optimum
+for row in history
+    println("PIDROW ",join(row,","))
+end
+"""
+function tune_pid()
+    env = joinpath(homedir(),".act-pid-bo")
+    jl = joinpath(Sys.BINDIR,"julia")
+    args = string.([C,G,τ_exe,P_max,T_amb,T_nom,h,horizon,Nfilter])
+    cmd = `$jl --startup-file=no --project=$env -e $bo_program $args`
+    lines = readlines(addenv(cmd,"JULIA_NUM_PRECOMPILE_TASKS"=>"2"))
+    rows = [Tuple(parse.(Float64,split(line[8:end],","))) for line in lines if startswith(line,"PIDROW ")]
+    @assert length(rows)==40
+    return rows
+end
+trials = tune_pid()
+best_step = argmin(last.(trials))
+automatic = trials[best_step][1:3]
+println("Циглер — Никольс: ",zn)
+println("Лучшая проверенная тройка на шаге ",best_step,": ",trials[best_step])
