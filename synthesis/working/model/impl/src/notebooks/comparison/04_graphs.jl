@@ -12,3 +12,10 @@ end
 show_curves(["p","pi","pi2","manual"])
 show_curves(["zn","adjusted"])
 show_curves(["manual","adjusted","auto"])
+
+losses = last.(trials)
+progress_plot = scatter(eachindex(losses),losses,xlabel="Номер расчёта",ylabel="J",
+                        label="Значение в проверенной точке",markersize=3)
+plot!(progress_plot,accumulate(min,losses),seriestype=:steppost,linewidth=2,label="Лучшее значение")
+vline!(progress_plot,[8.5],linestyle=:dash,label="Начало последовательного подбора")
+display(progress_plot)

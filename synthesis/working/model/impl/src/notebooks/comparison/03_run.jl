@@ -27,3 +27,32 @@ function compare_runs(cases)
     return runs
 end
 runs = compare_runs(cases)
+
+# Дополнительные проверки и экспорт записей по запросу.
+function verify_horizon()
+    for (name,gains) in cases[[4,6,7]]
+        extended = experiment(gains,2*horizon)
+        base = runs[name]
+        println(name," ",extended.ts," ",extended.over," ",extended.y[end])
+        @assert isapprox(extended.ts,base.ts) && isapprox(extended.over,base.over)
+    end
+end
+
+function export_pid(folder)
+    mkpath(folder)
+    open(joinpath(folder,"trials.csv"),"w") do io
+        println(io,"kp,ki,kd,ts,overshoot,loss")
+        for row in trials
+            println(io,join(row,","))
+        end
+    end
+    names = first.(cases)
+    t = runs["auto"].t
+    @assert all(name->runs[name].t==t,names)
+    open(joinpath(folder,"engee.csv"),"w") do io
+        println(io,"time,",join(names,","))
+        for i in eachindex(t)
+            println(io,t[i],",",join((runs[name].y[i] for name in names),","))
+        end
+    end
+end
