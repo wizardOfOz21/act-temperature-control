@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="565" viewBox="0 0 1600 565" lang="ru" role="img" aria-labelledby="title desc">
+<title id="title">Стабилизация температуры в термокамере</title>
+<desc id="desc">Температура камеры вычитается из уставки. ПИД-регулятор по ошибке задаёт мощность. Нагреватель имеет ограничение мощности и тепловую инерцию. Камера получает тепло от нагревателя и теряет его через стенки. Температура измеряется без задержки.</desc>
+<defs>
+  <marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path fill="#203653" d="M1 1L9 5 1 9Z"/></marker>
+  <marker id="back" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path fill="#67509b" d="M1 1L9 5 1 9Z"/></marker>
+  <marker id="heat" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path fill="#ba510d" d="M1 1L9 5 1 9Z"/></marker>
+  <style>
+    text{font:23px Arial,sans-serif;fill:#203653;text-anchor:middle}
+    .heading{font-size:34px;font-weight:bold}
+    .b{font-size:26px;font-weight:bold}
+    .m{font:italic 31px 'Times New Roman',serif}
+    .sub{font:21px 'Times New Roman',serif}
+    .small{font-size:21px}
+    .wire{stroke:#203653;stroke-width:3.3;fill:none;marker-end:url(#tip)}
+    .loss{fill:#ad490b}
+    .fb{fill:#67509b}
+  </style>
+</defs>
+<rect width="1600" height="690" fill="white"/>
+<text class="heading" x="800" y="53">Стабилизация температуры в термокамере</text>
+<rect x="1050" y="89" width="475" height="65" rx="12" stroke="#d99564" stroke-width="2" fill="#fff8ef"/>
+<text x="1287" y="129" class="loss">Окружающая среда, <tspan class="m">T</tspan><tspan class="sub" dy="7">a</tspan></text>
+<path d="M1230 278V154" fill="none" stroke="#ba510d" stroke-width="3.5" marker-end="url(#heat)"/>
+<text x="1370" y="201" class="loss">Теплопотери</text>
+<text x="1370" y="239" class="m loss">G (T(t) − T<tspan class="sub" dy="8">a</tspan><tspan dy="-8">)</tspan></text>
+<text x="217" y="195" class="small">Сравнение</text>
+<text x="93" y="288">Уставка</text>
+<text class="m" x="93" y="329">r<tspan class="sub" dy="8">0</tspan></text>
+<path class="wire" d="M28 359H177"/>
+<circle cx="217" cy="359" r="39" stroke="#203653" stroke-width="3" fill="white"/>
+<text x="204" y="360" class="b">+</text>
+<text x="224" y="386" class="b fb">−</text>
+<path class="wire" d="M256 359H398"/>
+<text x="324" y="288">Ошибка</text>
+<text class="m" x="324" y="329">e(t)</text>
+<text class="m" x="217" y="238">e(t) = r<tspan class="sub" dy="8">0</tspan><tspan dy="-8"> − T(t)</tspan></text>
+<rect x="398" y="278" width="250" height="162" rx="14" fill="#e7f0ff" stroke="#2868b8" stroke-width="2.5"/>
+<text class="b" x="523" y="331">ПИД-регулятор</text>
+<path d="M418 357H628" stroke="#a0bfe3" stroke-width="2"/>
+<text x="523" y="404" class="m">K<tspan class="sub" dy="8">p</tspan><tspan dy="-8">,  K</tspan><tspan class="sub" dy="8">i</tspan><tspan dy="-8">,  K</tspan><tspan class="sub" dy="8">d</tspan></text>
+<path class="wire" d="M648 359H790"/>
+<text x="718" y="288">Команда</text>
+<text class="m" x="718" y="329">v(t)</text>
+<rect x="790" y="278" width="222" height="162" rx="14" fill="#fff3de" stroke="#bd6419" stroke-width="2.5"/>
+<text class="b" x="901" y="331">Нагреватель</text>
+<path d="M809 357H993" stroke="#e5b98c" stroke-width="2"/>
+<text x="901" y="404" class="m">P<tspan class="sub" dy="8">max</tspan><tspan dy="-8">,  τ</tspan><tspan class="sub" dy="8">h</tspan></text>
+<path d="M1012 359H1143" stroke="#ba510d" stroke-width="3.5" marker-end="url(#heat)"/>
+<text x="1077" y="288" class="small loss">Мощность</text>
+<text class="m loss" x="1077" y="329">P(t)</text>
+<rect x="1143" y="278" width="219" height="162" rx="14" fill="#e2f6f1" stroke="#008478" stroke-width="2.5"/>
+<text class="b" x="1253" y="331">Термокамера</text>
+<path d="M1163 357H1342" stroke="#89cbbf" stroke-width="2"/>
+<text x="1253" y="404" class="m">C, G</text>
+<path class="wire" d="M1362 359H1570"/>
+<text x="1466" y="288" class="small">Температура</text>
+<text class="m" x="1466" y="329">T(t)</text>
+<circle cx="1422" cy="359" r="6" fill="#67509b"/>
+<path d="M1422 359V510H217V399" stroke="#67509b" stroke-width="3.4" fill="none" marker-end="url(#back)"/>
+<rect x="534" y="481" width="571" height="56" rx="26" fill="white"/>
+<text class="fb" x="819" y="518">Отрицательная обратная связь по температуре</text>
+</svg>

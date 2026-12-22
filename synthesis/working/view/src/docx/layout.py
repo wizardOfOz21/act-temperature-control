@@ -28,6 +28,14 @@ def compose(path, data, emblem):
     body = doc.paragraphs
     if not body:
         raise ValueError("В модели нет текста отчёта")
+    # Pandoc places each LaTeX label immediately before the matching heading.
+    targets = {}
+    for p in body:
+        mark = p._p.getprevious()
+        if p.style.name.startswith("Heading") and mark is not None and mark.tag == qn("w:bookmarkStart"):
+            targets[p.text.casefold()] = mark.get(qn("w:name"))
+    previous = None
+    equation = 0
     contents = False
     for p in body:
         heading = p.style.name.startswith("Heading")
@@ -36,19 +44,65 @@ def compose(path, data, emblem):
         fmt.first_line_indent = Cm(0 if heading else 1.25)
         fmt.line_spacing = 1.5
         fmt.space_before = fmt.space_after = Pt(0)
+        display = p._p.find(qn("m:oMathPara"))
         if heading:
             contents = p.text == "СОДЕРЖАНИЕ"
-            if contents:
-                fmt.space_after = Pt(12)
-        elif contents and p.text.endswith("—"):
+            fmt.keep_with_next = True
+            fmt.page_break_before = p.style.name == "Heading 1"
+            fmt.space_after = Pt(10)
+            if p.text[:1].isdigit():
+                p.alignment = Align.LEFT
+                fmt.first_line_indent = Cm(1.25)
+                if not fmt.page_break_before:
+                    fmt.space_before = Pt(10)
+        elif contents:
             p.alignment = Align.LEFT
             fmt.first_line_indent = Cm(0)
             fmt.left_indent = Cm(0.7 if re.match(r"^\d+\.\d+", p.text) else 0)
             fmt.tab_stops.add_tab_stop(Cm(16.5), Tab.RIGHT, Leader.DOTS)
-            p.text = p.text[:-1] + "\t—"
+            name = p.text.removesuffix("—").rstrip()
+            p.text = name + "\t"
+            target = targets.get(name.casefold())
+            if target:
+                ref = OxmlElement("w:fldSimple")
+                ref.set(qn("w:instr"), "PAGEREF " + target)
+                ref.set(qn("w:dirty"), "true")
+                p._p.append(ref)
+            else:
+                p.add_run("—")
+        elif p._p.find(".//" + qn("w:drawing")) is not None or p.text.startswith("Рисунок "):
+            fmt.first_line_indent = Cm(0)
+            p.alignment = Align.CENTER
+            fmt.line_spacing = 1.0
+            fmt.space_before = Pt(6)
+            fmt.keep_with_next = not p.text.startswith("Рисунок ")
+            if not fmt.keep_with_next:
+                fmt.space_after = Pt(10)
+        elif display is not None:
+            # Inline OMML between a centred tab and a right-aligned equation number.
+            if previous is not None:
+                previous.paragraph_format.keep_with_next = True
+            equation += 1
+            p.alignment = Align.LEFT
+            fmt.first_line_indent = Cm(0)
+            fmt.line_spacing = 1.0
+            fmt.space_before = fmt.space_after = Pt(16)
+            fmt.tab_stops.add_tab_stop(Cm(8.25), Tab.CENTER)
+            fmt.tab_stops.add_tab_stop(Cm(16.5), Tab.RIGHT)
+            p._p.remove(display)
+            p.add_run("\t")
+            p._p.append(display.find(qn("m:oMath")))
+            p.add_run(f"\t({equation})")
+            fmt.keep_with_next = True
+        elif p.text.startswith("где "):
+            fmt.keep_together = True
+            p.alignment = Align.LEFT
+        previous = p
+        if contents and not heading:
+            fmt.line_spacing = 1.4
         for run in p.runs:
             run.font.name = "Times New Roman"
-            run.font.size = Pt(14)
+            run.font.size = Pt(12 if contents and not heading else 14)
             run.font.color.rgb = RGBColor(0, 0, 0)
             if heading:
                 run.bold = True

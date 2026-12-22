@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="500" viewBox="0 0 1560 500" lang="ru" role="img" aria-labelledby="title desc">
+<title id="title">Регулирование температуры в термокамере</title>
+<desc id="desc">Заданную температуру сравнивают с измеренной. По их разности регулятор управляет мощностью нагревателя. Воздух в термокамере получает тепло от нагревателя и теряет его через стенки камеры.</desc>
+<defs>
+  <marker id="control" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path fill="#203653" d="M1 1L9 5 1 9Z"/></marker>
+  <marker id="feedback" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path fill="#67509b" d="M1 1L9 5 1 9Z"/></marker>
+  <marker id="heat" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path fill="#b55313" d="M1 1L9 5 1 9Z"/></marker>
+  <style>
+    text{font:25px Arial,sans-serif;fill:#203653;text-anchor:middle}
+    .block{font-weight:bold;font-size:28px}
+    .wire,.thermal,.return{stroke-width:3.6;fill:none;stroke-linejoin:round}
+    .wire{stroke:#203653;marker-end:url(#control)}
+    .thermal{stroke:#b55313;marker-end:url(#heat)}
+    .return{stroke:#67509b;marker-end:url(#feedback)}
+    .warm{fill:#a3430b}
+  </style>
+</defs>
+<rect width="1560" height="500" fill="white"/>
+<text x="780" y="50" style="font-weight:bold;font-size:34px">Регулирование температуры в термокамере</text>
+<rect x="1010" y="90" width="378" height="60" rx="12" fill="#fff8ef" stroke="#d99564" stroke-width="2"/>
+<text class="warm" x="1199" y="129">Окружающая среда</text>
+<path class="thermal" d="M1199 257V151"/>
+<text class="warm" x="1085" y="197">Теплопотери</text>
+<text class="warm" x="1085" y="227">через стенки</text>
+<text x="104" y="226">Заданная<tspan x="104" dy="31">температура</tspan></text>
+<path class="wire" d="M22 308H200"/>
+<rect x="200" y="257" width="188" height="102" rx="15" fill="#f3f6fb" stroke="#536a87" stroke-width="2.5"/>
+<text class="block" x="294" y="318">Сравнение</text>
+<text x="452" y="281">Ошибка</text>
+<path class="wire" d="M389 308H515"/>
+<rect x="515" y="257" width="184" height="102" rx="15" fill="#e7f0ff" stroke="#2868b8" stroke-width="2.5"/>
+<text class="block" x="607" y="318">Регулятор</text>
+<text x="766" y="281">Команда</text>
+<path class="wire" d="M700 308H832"/>
+<rect x="832" y="257" width="209" height="102" rx="15" fill="#fff3de" stroke="#bd6419" stroke-width="2.5"/>
+<text class="block" x="936" y="318">Нагреватель</text>
+<text x="1097" y="281" class="warm">Тепло</text>
+<path class="thermal" d="M1042 308H1153"/>
+<rect x="1153" y="257" width="218" height="102" rx="15" fill="#e2f6f1" stroke="#008478" stroke-width="2.5"/>
+<text class="block" x="1262" y="318">Термокамера</text>
+<text x="1458" y="226">Температура<tspan x="1458" dy="31">воздуха</tspan></text>
+<path class="wire" d="M1372 308H1541"/>
+<circle cx="1420" cy="308" r="6" fill="#67509b"/>
+<path class="return" d="M1420 308V435H294V360"/>
+<rect x="575" y="410" width="564" height="50" fill="white"/>
+<text x="857" y="444" style="fill:#67509b">Обратная связь по измеренной температуре</text>
+</svg>

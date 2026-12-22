@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 import sys
+import xml.etree.ElementTree as ET
 
 VIEW = Path(__file__).resolve().parents[1]
 MODEL = VIEW.parent / "model/report"
@@ -27,6 +28,21 @@ def details():
     return values
 
 
+def render_figures(tmp):
+    # Crop standalone titles since the report adds numbered captions.
+    for name, top, bottom in (
+        ("sar", 0, 650),
+        ("stabilization", 0, 570),
+        ("thermo-sar-simple", 70, 475),
+        ("thermo-sar", 70, 682),
+    ):
+        svg = ET.parse(MODEL.parent / f"docs/{name}.svg").getroot()
+        svg.set("viewBox", f"0 {top} {svg.get('width')} {bottom - top}")
+        svg.set("height", str(bottom - top))
+        subprocess.run(["rsvg-convert", "-w", "2400", "-o", tmp / f"{name}.png"],
+                       input=ET.tostring(svg, encoding="utf-8"), check=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("target", nargs="?", choices=["all", "docx", "pdf", "assignment"], default="all")
@@ -35,23 +51,29 @@ def main():
     if target in ("all", "docx") and before and (not STAMP.exists() or STAMP.read_text().strip() != before):
         sys.exit("DOCX изменён вручную. Перенесите правки в модель и подтвердите сверку по AGENTS.md.")
     BUILD.mkdir(parents=True, exist_ok=True)
-    emblem = VIEW / "src/emblem.png"
+    with tempfile.TemporaryDirectory(prefix="act-report-") as tmp:
+        build(target, before, Path(tmp))
+
+
+def build(target, before, tmp):
+    if target != "assignment":
+        render_figures(tmp)
     if target != "docx":
         views = ("assignment",) if target == "assignment" else ("report", "assignment")
         for view in views:
-            subprocess.run(["sh", VIEW / "tooling/pdf.sh", view], check=True)
+            subprocess.run(["sh", VIEW / "tooling/pdf.sh", view, tmp], check=True)
     if target in ("pdf", "assignment"):
         return
     sys.path.insert(0, str(VIEW / "src/docx"))
     from layout import compose
-    with tempfile.TemporaryDirectory(prefix="act-report-") as tmp:
-        draft = Path(tmp) / DOCX.name
-        subprocess.run(["pandoc", "-f", "latex", "full.tex", "-o", draft], cwd=MODEL, check=True)
-        compose(draft, details(), emblem)
-        if before != digest(DOCX):
-            sys.exit("DOCX изменился во время сборки.")
-        draft.replace(DOCX)
-        STAMP.write_text(digest(DOCX) + "\n")
+    draft = tmp / DOCX.name
+    subprocess.run(["pandoc", "-f", "latex", "full.tex", "--resource-path", f".:{tmp}",
+                    "-o", draft], cwd=MODEL, check=True)
+    compose(draft, details(), VIEW / "src/emblem.png")
+    if before != digest(DOCX):
+        sys.exit("DOCX изменился во время сборки.")
+    draft.replace(DOCX)
+    STAMP.write_text(digest(DOCX) + "\n")
 
 
 if __name__ == "__main__":

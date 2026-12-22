@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="570" viewBox="0 0 1440 570" lang="ru">
+  <title>Стабилизация регулируемой величины при постоянном задании</title>
+  <desc>В момент t₁ величина впервые достигает уставки, затем выходит за обе границы допуска и с момента tₛ остаётся в полосе допуска.</desc>
+  <style>
+    text {font: 32px "Times New Roman",serif; fill:#172b40}
+    .math {font-style:italic;font-size:38px}
+    .key {font-size:31px}
+    .ref {stroke:#a8490f;stroke-width:4;stroke-dasharray:18 10}
+    .signal {fill:none;stroke:#174f9e;stroke-width:6}
+    .limit {stroke:#327868;stroke-width:2}
+    .guide {stroke:#46576b;stroke-width:2.5;stroke-dasharray:9 7}
+  </style>
+  <rect width="1440" height="570" fill="white"/>
+  <path class="signal" d="M148 32h65"/>
+  <text class="key" x="230" y="42">Регулируемая величина</text>
+  <path class="ref" d="M610 32h70"/>
+  <text class="key" x="696" y="42">Уставка</text>
+  <rect x="892" y="17" width="65" height="29" fill="#d3efe6" stroke="#327868"/>
+  <text class="key" x="975" y="42">Полоса допуска</text>
+  <rect x="152" y="154" width="1208" height="100" fill="#d3efe6"/>
+  <path class="limit" d="M152 154H1360M152 254H1360"/>
+  <path class="ref" d="M152 204H1360"/>
+  <path class="guide" d="M365 204V500M823 254V500"/>
+  <path stroke="#172b40" stroke-width="3" fill="none" d="M152 84V500H1386"/>
+  <path fill="#172b40" d="M152 67l-9 24h18z M1402 500l-24 -9v18z"/>
+  <g class="math" text-anchor="end">
+    <text class="math" x="130" y="165">r<tspan dy="11" style="font-size:26px;font-style:normal">0</tspan><tspan dy="-11"> + ε</tspan></text>
+    <text class="math" x="130" y="215">r<tspan dy="11" style="font-size:26px;font-style:normal">0</tspan></text>
+    <text class="math" x="130" y="265">r<tspan dy="11" style="font-size:26px;font-style:normal">0</tspan><tspan dy="-11"> − ε</tspan></text>
+    <text class="math" x="130" y="455">y(0)</text>
+    <text class="math" x="132" y="93">y(t)</text>
+  </g>
+  <path class="signal" d="M152 444 C240 444 300 295 365 204 S456 86 506 86 C594 86 644 294 737 294 C772 294 794 278 823 254 S900 171 963 171 C1035 171 1062 218 1132 218 S1220 199 1278 199 S1328 204 1360 204"/>
+  <g fill="#174f9e"><circle cx="365" cy="204" r="9"/><circle cx="823" cy="254" r="9"/></g>
+  <g text-anchor="middle">
+    <text x="152" y="545">0</text>
+    <text class="math" x="365" y="545">t₁</text>
+    <text class="math" x="823" y="545">t<tspan dy="8" font-size="26">s</tspan></text>
+    <text class="math" x="1384" y="545">t</text>
+  </g>
+</svg>
