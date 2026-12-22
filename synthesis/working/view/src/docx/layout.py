@@ -37,7 +37,7 @@ def compose(path, data, emblem):
         for column in table.columns:
             column.width = Cm(16.4 / len(table.columns))
             for cell in column.cells:
-                cell.width = column.width
+                cell.width = column.width * cell._tc.grid_span
                 for p in cell.paragraphs:
                     p.alignment = Align.CENTER
                     p.paragraph_format.line_spacing = 1.25
@@ -65,6 +65,19 @@ def compose(path, data, emblem):
         fmt.line_spacing = 1.5
         fmt.space_before = fmt.space_after = Pt(0)
         display = p._p.find(qn("m:oMathPara"))
+        if p.style.name == "Source Code":
+            fmt.keep_together = True
+            fmt.first_line_indent = Cm(0)
+            fmt.line_spacing = 1.0
+            fmt.space_before = fmt.space_after = Pt(8)
+            p.alignment = Align.LEFT
+            if previous is not None:
+                previous.paragraph_format.keep_with_next = True
+            for run in p.runs:
+                run.font.name = "Courier New"
+                run.font.size = Pt(11)
+            previous = p
+            continue
         if heading:
             contents = p.text == "СОДЕРЖАНИЕ"
             fmt.keep_with_next = True
@@ -118,6 +131,8 @@ def compose(path, data, emblem):
             p._p.append(display.find(qn("m:oMath")))
             p.add_run(f"\t({equation})")
             fmt.keep_with_next = True
+        elif p.text.startswith("Воспользуемся методом ближайших соседей"):
+            fmt.page_break_before = True
         elif p.text.startswith("где "):
             fmt.keep_together = True
             p.alignment = Align.LEFT

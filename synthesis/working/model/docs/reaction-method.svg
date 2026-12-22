@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Определение параметров кривой разгона</title>
+  <desc id="desc">Касательная в точке наибольшей скорости роста пересекает уровень начального значения в момент L. Её наклон равен отношению приращения выходной величины к промежутку времени от L до точки касания.</desc>
+  <defs>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5.9" refY="3" orient="auto"><path fill="#203653" d="M0 0L6 3 0 6Z"/></marker>
+    <style>
+      text{font:36px "Times New Roman",serif;fill:#203653;text-anchor:middle}
+      .math{font-style:italic;font-size:42px}
+      .axis{fill:none;stroke:#203653;stroke-width:3;marker-end:url(#tip)}
+      .guide{fill:none;stroke:#7b8b9b;stroke-width:2.5;stroke-dasharray:10 8}
+      .curve{stroke:#16558b;stroke-width:7;fill:none}
+      .tangent{stroke:#ba4625;stroke-width:5;stroke-dasharray:18 9;fill:none}
+    </style>
+  </defs>
+  <rect width="1440" height="640" fill="white"/>
+  <path class="axis" d="M166 555V32"/>
+  <path class="axis" d="M166 555H1395"/>
+  <path class="guide" d="M166 460H1340 M166 280H646 M312.667 460V555 M646 280V555"/>
+  <path d="M312.667 460H646V280Z" fill="#e8f5f2"/>
+  <path d="M312.667 460H646V280" stroke="#007368" stroke-width="4" fill="none"/>
+  <path class="curve" d="M166 460 C312.667 460 479.333 370 646 280 S979.333 100 1340 100"/>
+  <path class="tangent" d="M238 500.32L1086 42.4"/>
+  <circle cx="312.667" cy="460" r="8" fill="#ba4625"/>
+  <circle cx="646" cy="280" r="10" fill="#16558b" stroke="white" stroke-width="3"/>
+  <g class="math">
+    <text class="math" x="100" y="53">y(t)</text>
+    <text class="math" x="97" y="472">y(0)</text>
+    <text class="math" x="89" y="292">y(t<tspan font-size="28" dy="8">∗</tspan><tspan dy="-8">)</tspan></text>
+    <text class="math" x="138" y="600">0</text>
+    <text class="math" x="313" y="600">L</text>
+    <text class="math" x="646" y="600">t<tspan font-size="28" dy="8">∗</tspan></text>
+    <text class="math" x="1390" y="600">t</text>
+    <text class="math" x="478" y="507" style="fill:#00685f">t<tspan font-size="28" dy="8">∗</tspan><tspan dy="-8"> − L</tspan></text>
+    <text class="math" x="797" y="383" style="fill:#00685f">y(t<tspan font-size="28" dy="8">∗</tspan><tspan dy="-8">) − y(0)</tspan></text>
+  </g>
+  <path class="curve" d="M238 72H334"/>
+  <text x="364" y="84" style="text-anchor:start">Кривая разгона</text>
+  <path class="tangent" d="M238 136H334"/>
+  <text x="364" y="148" style="text-anchor:start">Касательная с наклоном <tspan font-style="italic">m</tspan></text>
+</svg>

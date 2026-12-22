@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="574" viewBox="0 0 1320 574" lang="ru" role="img" aria-labelledby="title desc">
+  <title id="title">Параллельный ПИД-регулятор с фильтром</title>
+  <desc id="desc">Ошибка, её интеграл и производная сглаженной ошибки умножаются на соответствующие коэффициенты. Сумма даёт расчётную мощность. В нижней ветви интегратор возвращает сглаженную ошибку на вычитающий вход.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5.8" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#203653"/></marker>
+    <style>
+      text{font:italic 39px 'Times New Roman',serif;text-anchor:middle;fill:#172f4b}
+      .line{fill:none;stroke:#203653;stroke-width:3.5;marker-end:url(#arrow)}
+      .gain{fill:#eef5ff;stroke:#174f99;stroke-width:3.5}
+      .integrator{fill:#eaf8f5;stroke:#006963;stroke-width:3.5}
+      .sum{fill:white;stroke:#203653;stroke-width:3.5}
+      .sign{font:34px Arial,sans-serif}
+      .sub{font-size:27px}
+    </style>
+  </defs>
+  <g class="line">
+    <path d="M20 219H388"/><path d="M150 219V66H774"/>
+    <path d="M150 219V374H267"/><path d="M502 219H774"/>
+    <path d="M341 374H396"/><path d="M502 374H774"/>
+    <path d="M640 374V516H502"/><path d="M388 516H304V411"/>
+    <path d="M899 66H1048V156"/><path d="M899 219H1004"/>
+    <path d="M899 374H1048V282"/><path d="M1092 219H1300"/>
+  </g>
+  <g fill="#203653"><circle cx="150" cy="219" r="7"/><circle cx="640" cy="374" r="7"/></g>
+  <path class="gain" d="M774 12V120L899 66Z M774 165V273L899 219Z M774 320V428L899 374Z M396 326V422L502 374Z"/>
+  <path class="integrator" d="M388 173H502V265H388Z M388 470H502V562H388Z"/>
+  <circle class="sum" cx="304" cy="374" r="37"/>
+  <rect class="sum" x="1004" y="156" width="88" height="126" rx="4"/>
+  <g class="sign">
+    <text class="sign" x="289" y="377">+</text><text class="sign" x="304" y="404">−</text>
+    <text class="sign" x="1048" y="190">+</text><text class="sign" x="1048" y="230">+</text><text class="sign" x="1048" y="270">+</text>
+  </g>
+  <text x="72" y="197">e(t)</text>
+  <text x="820" y="76">K<tspan class="sub" dy="9">p</tspan></text>
+  <text x="820" y="229">K<tspan class="sub" dy="9">i</tspan></text>
+  <text x="820" y="384">K<tspan class="sub" dy="9">d</tspan></text>
+  <text x="433" y="386">N</text>
+  <text x="445" y="231">1/s</text><text x="445" y="528">1/s</text>
+  <text x="640" y="197">I(t)</text><text x="640" y="350">dz/dt</text>
+  <text x="241" y="481">z(t)</text>
+  <text x="1196" y="197">v<tspan class="sub" dy="9" font-style="normal">PID</tspan><tspan dy="-9">(t)</tspan></text>
+</svg>

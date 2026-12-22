@@ -1,12 +1,14 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
+\AtBeginEnvironment{verbatim}{\setmonofont{Courier New}\fontsize{11}{14}\selectfont\interlinepenalty=10000}
 \usepackage[russian]{babel}
 \usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm,footskip=10mm]{geometry}
 \usepackage{graphicx}
 \usepackage[indentafter]{titlesec}
 \usepackage{amsmath}
 \usepackage[unicode,hidelinks]{hyperref}
+\newcommand{\traininghead}[1]{\makebox[2.65cm]{#1}}
 \newcommand{\reportentry}[2]{\hyperref[#1]{#2\dotfill{}\pageref*{#1}}}
 \input{details}
 \InputIfFileExists{details.local.tex}{}{}

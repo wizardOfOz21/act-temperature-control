@@ -39,6 +39,8 @@ def render_figures(tmp):
         ("stabilization", 0, 570),
         ("thermo-sar-simple", 70, 475),
         ("thermo-sar", 70, 682),
+        ("reaction-method", 0, 640),
+        ("pid-controller", 0, 574),
         ("pid-p", 0, 404),
         ("pid-i", 0, 404),
         ("pid-d", 0, 404),
