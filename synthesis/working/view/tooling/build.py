@@ -66,8 +66,26 @@ def main():
         build(target, before, Path(tmp))
 
 
+def comparison_colors(tmp):
+    # Rank distinct values within each column so outliers don't hide small differences.
+    palette = ["9ADDB0", "D1ECA8", "FFE7A1", "FFBF91", "F69391"]
+    source = (MODEL / "sections/results.tex").read_text()
+    cells = re.findall(r"\\resultcell\{(\d+)\}\{([\d,]+)\}", source)
+    colors = {}
+    for column in set(c for c, _ in cells):
+        values = sorted({v for c, v in cells if c == column},
+                        key=lambda v: float(v.replace(",", ".")))
+        for rank, value in enumerate(values):
+            colors[int(column), value] = palette[round(4 * rank / max(1, len(values)-1))]
+    (tmp / "colors.tex").write_text("".join(
+        f"\\definecolor{{score{col}v{value.replace(',', 'p')}}}{{HTML}}{{{color}}}\n"
+        for (col, value), color in sorted(colors.items())))
+    return colors
+
+
 def build(target, before, tmp):
     if target != "assignment":
+        colors = comparison_colors(tmp)
         render_figures(tmp)
     if target != "docx":
         views = ("assignment",) if target == "assignment" else ("report", "assignment")
@@ -80,7 +98,7 @@ def build(target, before, tmp):
     draft = tmp / DOCX.name
     subprocess.run(["pandoc", "-f", "latex", "full.tex", "--resource-path", f".:{tmp}",
                     "-o", draft], cwd=MODEL, check=True)
-    compose(draft, details(), VIEW / "src/emblem.png")
+    compose(draft, details(), VIEW / "src/emblem.png", colors)
     if before != digest(DOCX):
         sys.exit("DOCX изменился во время сборки.")
     draft.replace(DOCX)

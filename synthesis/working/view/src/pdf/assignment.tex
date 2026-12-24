@@ -16,14 +16,18 @@
     \begin{tabular}[t]{@{}c@{}}\rule{38mm}{0.4pt}\\[-2pt]\footnotesize (подпись)\end{tabular}\hfil
     \makebox[42mm][r]{#2}}\par}
 \begin{document}
+\special{pdf:minorversion 7}
+\special{pdf:docview << /ViewerPreferences << /Duplex /Simplex >> >>}
 \fontsize{12}{13.5}\selectfont
-{\centering
+\newcommand{\practiceheader}{%
 \includegraphics[height=27mm]{emblem.png}\par
 \textbf{МИНОБРНАУКИ РОССИИ}\\
 Федеральное государственное бюджетное образовательное учреждение\\
 высшего образования\\
 «МИРЭА — Российский технологический университет»\\
-\textbf{РТУ МИРЭА}\\[8pt]
+\textbf{РТУ МИРЭА}\\[8pt]}
+{\centering
+\practiceheader
 \textbf{ЗАДАНИЕ НА ПРОИЗВОДСТВЕННУЮ ПРАКТИКУ}\\
 \textbf{(НАУЧНО-ИССЛЕДОВАТЕЛЬСКУЮ РАБОТУ)}\\[3pt]
 студенту \studyyear{} курса учебной группы \studentgroup\\
@@ -52,4 +56,7 @@
 \vfill
 \approval{Задание получил:}{\studentshort}
 \input{briefing}
+\clearpage
+\input{schedule}
+\input{summary}
 \end{document}

@@ -1,0 +1,28 @@
+\begingroup
+{\centering\practiceheader
+\bfseries
+РАБОЧИЙ ГРАФИК ПРОВЕДЕНИЯ ПРОИЗВОДСТВЕННОЙ\\
+ПРАКТИКИ (НАУЧНО-ИССЛЕДОВАТЕЛЬСКОЙ РАБОТЫ)\par}
+\medskip
+студента \studentgenitive{} \studyyear{} курса группы \studentgroup{}
+\programinfo.\par
+\vfill
+\setlength{\tabcolsep}{1.5mm}
+\newcommand{\stagerow}[3]{%
+  \centering #1 & \centering #2.\reportyear &
+  \raggedright\rule{0pt}{4.5mm}#3\rule[-2mm]{0pt}{2mm} & \\ \hline}
+\begin{tabular}{|p{16mm}|p{27mm}|p{81mm}|p{28mm}|}
+\hline
+\centering Неделя & \centering Сроки выполнения & \centering Этап &
+\centering Отметка о выполнении\tabularnewline\hline
+\practiceschedule{\stagerow}
+\end{tabular}\par
+\vfill
+Согласовано:\par\bigskip
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cr@{}}
+Заведующий кафедрой & \rule{36mm}{0.4pt} & \departmenthead\\[10mm]
+Руководитель практики от кафедры & \rule{36mm}{0.4pt} & \supervisor\\[10mm]
+Обучающийся & \rule{36mm}{0.4pt} & \studentshort
+\end{tabular*}\par
+\endgroup
+\clearpage

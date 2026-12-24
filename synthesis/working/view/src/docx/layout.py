@@ -8,7 +8,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 
-def compose(path, data, emblem):
+def compose(path, data, emblem, colors):
     doc = Document(path)
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
@@ -34,17 +34,23 @@ def compose(path, data, emblem):
             rule.set(qn("w:sz"), "4")
             borders.append(rule)
         table._tbl.tblPr.append(borders)
-        for column in table.columns:
-            column.width = Cm(16.4 / len(table.columns))
-            for cell in column.cells:
+        comparison = table.cell(0, 0).text == "Способ настройки"
+        widths = [5.1, 1.8, 1.95, 1.95, 1.8, 2.1, 1.7] if comparison else [16.4 / len(table.columns)] * len(table.columns)
+        for index, column in enumerate(table.columns):
+            column.width = Cm(widths[index])
+            for row, cell in enumerate(column.cells):
+                if comparison and index >= 4 and row:
+                    shading = OxmlElement("w:shd")
+                    shading.set(qn("w:fill"), colors[index - 3, cell.text.strip()])
+                    cell._tc.get_or_add_tcPr().append(shading)
                 cell.width = column.width * cell._tc.grid_span
                 for p in cell.paragraphs:
-                    p.alignment = Align.CENTER
+                    p.alignment = Align.LEFT if comparison and index == 0 else Align.CENTER
                     p.paragraph_format.line_spacing = 1.25
                     p.paragraph_format.first_line_indent = Cm(0)
                     for run in p.runs:
                         run.font.name = "Times New Roman"
-                        run.font.size = Pt(12)
+                        run.font.size = Pt(11 if comparison else 12)
     body = doc.paragraphs
     if not body:
         raise ValueError("В модели нет текста отчёта")
